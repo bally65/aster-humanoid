@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ASTER in motion · 16-second English demo</title>
+  <meta name="description" content="Watch a 31-joint humanoid simulation, the forearm-driven wrist and the foot linkage of the open-source ASTER R2 + H01 design.">
+  <meta property="og:title" content="ASTER Humanoid · Motion demo">
+  <meta property="og:image" content="https://bally65.github.io/aster-humanoid/demo/poster.jpg">
+  <meta property="og:type" content="video.other">
+  <meta property="og:video" content="https://bally65.github.io/aster-humanoid/demo/ASTER-Open-Source-EN.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1080">
+  <meta property="og:video:height" content="1350">
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;--bg:#071823;--ink:#f1f6f7;--muted:#adc2ca;--edge:#26404d;--mint:#79f2d8}
+    body{margin:0;background:var(--bg);font:16px/1.55 system-ui,sans-serif;color:var(--ink)}
+    .page{width:min(1140px,92%);margin:auto}
+    header,footer,nav,.actions{display:flex;gap:20px;align-items:center;justify-content:space-between}
+    header{height:78px;border-bottom:1px solid var(--edge)}
+    header b{font-size:21px;letter-spacing:.18em;border-left:5px solid var(--mint);line-height:1.1;padding-left:11px}
+    nav,footer{font-size:14px}a{color:inherit;text-underline-offset:4px;text-decoration-color:#65808b}
+    a:hover,button:hover{color:var(--mint)}
+    a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--mint);outline-offset:5px}
+    main{display:grid;grid-template-columns:minmax(320px,1.14fr) minmax(298px,1fr);gap:clamp(32px,6vw,90px);align-items:center;padding:clamp(20px,4vh,56px) 0}
+    figure{margin:0;display:flex;justify-content:center}
+    video{display:block;object-fit:contain;aspect-ratio:4/5;width:min(100%,max(325px,calc(80svh - 162px)));background:#04121d;box-shadow:0 0 0 1px var(--edge);border-radius:10px}
+    small,time,.clock{font:14px ui-monospace,SFMono-Regular,Consolas,monospace}
+    small{color:var(--mint);letter-spacing:.08em}
+    h1{font-size:clamp(33px,4vw,55px);line-height:1.1;letter-spacing:-.043em;margin:12px 0 16px}
+    p{color:var(--muted);margin:0 0 23px;max-width:47ch}
+    button{appearance:none;border:0;border-top:1px solid var(--edge);background:transparent;padding:12px 0;display:flex;gap:20px;text-align:left;align-items:center;width:100%;color:var(--ink);font:inherit;cursor:pointer}
+    time{color:#91acb7}
+    button[aria-current="true"],button[aria-current="true"] time{color:var(--mint)}
+    button[aria-current="true"]:after{content:"";border-radius:50%;width:7px;height:7px;margin-left:auto;background:var(--mint)}
+    .actions{margin:25px 0 16px;justify-content:start;font-size:15px;font-weight:600;flex-wrap:wrap}
+    .actions a:first-child{color:var(--bg);background:var(--mint);border-radius:6px;padding:10px 16px;text-decoration:none}
+    .note{font-size:13px;line-height:1.6;max-width:56ch;margin:0}
+    footer{border-top:1px solid var(--edge);padding:18px 0 24px;color:var(--muted);flex-wrap:wrap}
+    @media(max-width:730px){header{height:59px}header b{font-size:17px}nav,footer{font-size:13px;gap:12px}
+      .page{width:min(92%,500px)}main{display:flex;flex-direction:column;gap:25px;align-items:stretch;padding:20px 0 28px}
+      video{width:min(100%,55svh)}h1{margin:7px 0 11px}small{font-size:12px}.actions{gap:16px}button{padding:10px 0}
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header><b>ASTER</b><nav><a href="../">3D inspector</a><a href="https://github.com/bally65/aster-humanoid">GitHub ↗</a></nav></header>
+  <main>
+    <figure><video controls playsinline muted preload="metadata" poster="poster.jpg" aria-label="ASTER humanoid motion simulation with English on-screen captions" aria-describedby="conditions">
+      <source src="ASTER-Open-Source-EN.mp4" type="video/mp4">
+      <a href="ASTER-Open-Source-EN.mp4">Play the MP4 directly</a>
+    </video></figure>
+    <section>
+      <small>R2 + H01　/　16 SEC　/　ENGLISH</small>
+      <h1>ASTER in motion</h1>
+      <p>Watch the whole body move through a wave. Then look inside the wrist and follow the linkage that lifts the forefoot.</p>
+      <div id="chapters" role="group" aria-label="Jump to a scene">
+        <button data-start="0" aria-current="true"><time datetime="PT0S">00:00</time>Metal frame and head</button>
+        <button data-start="3"><time datetime="PT3S">00:03</time>31-joint simulation</button>
+        <button data-start="7"><time datetime="PT7S">00:07</time>Left arm and wrist</button>
+        <button data-start="10"><time datetime="PT10S">00:10</time>Forefoot linkage · M13F</button>
+        <button data-start="13"><time datetime="PT13S">00:13</time>Open design files</button>
+      </div>
+      <div class="actions"><a href="../">Explore in 3D</a><a download href="ASTER-Open-Source-EN.mp4">Download MP4</a></div>
+      <p id="conditions" class="note">Digital prototype. Newton simulates R2 without a payload. The H01 head and neck are shown for fit only. No physical robot has been tested.</p>
+    </section>
+  </main>
+  <footer><span>ASTER Humanoid · v0.1.0</span><a href="https://github.com/bally65/aster-humanoid/blob/main/docs/validation.md">Verification data</a><a href="https://github.com/bally65/aster-humanoid/blob/main/LICENSE">Licences</a></footer>
+</div>
+<script>
+  const film = document.querySelector('video')
+  const chapters = Array.from(document.querySelectorAll('[data-start]'))
+  function highlight(){
+    const current = chapters.filter(b => Number(b.dataset.start) <= film.currentTime).pop()
+    for (const b of chapters) b.setAttribute('aria-current', String(b === current))
+  }
+  for (const b of chapters) b.addEventListener('click', () => {
+    film.currentTime = Number(b.dataset.start)
+    film.play().catch(() => {})
+    highlight()
+  })
+  film.addEventListener('timeupdate', highlight)
+  film.addEventListener('seeked', highlight)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) film.play().catch(() => {})
+</script>
+</body>
+</html>
