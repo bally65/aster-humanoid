@@ -1,12 +1,20 @@
 # ASTER Humanoid · R2 + H01
 
-[繁體中文](../README.md) · [Licences](../LICENSE) · [Evidence](validation.md) · [Design walkthrough](workflow.md)
+[**▶ Watch the 16-second demo**](https://bally65.github.io/aster-humanoid/demo/) · [Explore in 3D](https://bally65.github.io/aster-humanoid/) · [繁體中文](../README.md) · [Download the full kit](https://github.com/bally65/aster-humanoid/releases/download/v0.1.0/ASTER-R2-H01-Full.zip)
 
-![Front, rear and upper-body views from the same assembly](assembly.jpg)
+Watch ASTER wave, then see how two forearm actuators move the wrist and a four-bar linkage lifts the forefoot. Newton simulates 31 joints on R2 without a payload. The fixed H01 head and neck are shown for fit only.
+
+https://github.com/user-attachments/assets/c6333a5a-61ad-4434-b821-0e28795e67c3
+
+[Original MP4](https://bally65.github.io/aster-humanoid/demo/ASTER-Open-Source-EN.mp4) · [Design walkthrough](workflow.md) · [Evidence](validation.md) · [Licences](../LICENSE)
+
+## R2 frame and H01 head
 
 ASTER is an experimental, 1.70 m, motor-first mechanical design. The frame grows from mount faces and joint axes. The design includes a forearm-driven wrist, a five-finger hand, parallel ankle linkages, a driven forefoot, an onboard computer bay, a pelvic battery drawer and a fixed metal head. The right side is a mirrored packaging study. No robot has been manufactured, powered, load-tested or certified.
 
-[Explore the 3D model](https://bally65.github.io/aster-humanoid/) · [Full engineering kit](https://github.com/bally65/aster-humanoid/releases/download/v0.1.0/ASTER-R2-H01-Full.zip) · [Offline viewer](https://github.com/bally65/aster-humanoid/releases/download/v0.1.0/ASTER.html) · [Skill](https://github.com/bally65/aster-humanoid/releases/download/v0.1.0/ASTER-Skill.zip) · [Release and checksums](https://github.com/bally65/aster-humanoid/releases/tag/v0.1.0)
+![Front, rear and upper-body views from the same assembly](assembly.jpg)
+
+[Offline viewer](https://github.com/bally65/aster-humanoid/releases/download/v0.1.0/ASTER.html) · [Skill](https://github.com/bally65/aster-humanoid/releases/download/v0.1.0/ASTER-Skill.zip) · [Release and checksums](https://github.com/bally65/aster-humanoid/releases/tag/v0.1.0)
 
 The full kit contains the editable sources, four STEP and GLB assemblies, an R2 OpenUSD scene, verification data and the Skill. For a quick tour, search for `M13F` in the inspector. Follow the receiving part to `M16P`.
 

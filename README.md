@@ -1,14 +1,20 @@
 # ASTER Humanoid
 
-[**線上 3D 檢視**](https://bally65.github.io/aster-humanoid/)　·　[下載完整工程包](https://github.com/bally65/aster-humanoid/releases/download/v0.1.0/ASTER-R2-H01-Full.zip)　·　[單獨下載 Skill](https://github.com/bally65/aster-humanoid/releases/download/v0.1.0/ASTER-Skill.zip)　·　[v0.1.0 發行說明](https://github.com/bally65/aster-humanoid/releases/tag/v0.1.0)
+[**▶ 英文動作展示 · 16 秒**](https://bally65.github.io/aster-humanoid/demo/)　·　[線上 3D 檢視](https://bally65.github.io/aster-humanoid/)　·　[English](docs/english.md)　·　[下載完整工程包](https://github.com/bally65/aster-humanoid/releases/download/v0.1.0/ASTER-R2-H01-Full.zip)
 
-**R2 機械骨架 × H01 固定金屬頭頸**　·　[English](docs/english.md)　·　[製作流程](skills/aster-humanoid/references/making.md)　·　[驗證結果](docs/validation.md)　·　[授權範圍](LICENSE)
+看 ASTER 揮手時全身如何配合，再近看手腕的兩支推桿和前掌四連桿。影片是 R2 的 31 軸 Newton 空手模擬，H01 固定頭頸僅供顯示。
 
-![同一份 CAD 的正面、背面和上半身放大圖](docs/assembly.jpg)
+https://github.com/user-attachments/assets/c6333a5a-61ad-4434-b821-0e28795e67c3
+
+[原始 MP4](https://bally65.github.io/aster-humanoid/demo/ASTER-Open-Source-EN.mp4)　·　[製作流程](skills/aster-humanoid/references/making.md)　·　[驗證結果](docs/validation.md)　·　[製作 Skill](https://github.com/bally65/aster-humanoid/releases/download/v0.1.0/ASTER-Skill.zip)　·　[v0.1.0 發行說明](https://github.com/bally65/aster-humanoid/releases/tag/v0.1.0)　·　[授權範圍](LICENSE)
+
+## R2 機械骨架與 H01 固定頭頸
 
 身高 1,700 mm 的人形機器人數位試裝。先擺驅動器、軸承、螺桿和插頭，再以分叉肋和安裝面連成骨架。本版涵蓋肩胛、五指、活動腕、胸腰骨盆、雙腿、踝趾、電池匣、機載電腦與固定頭頸。右側仍為鏡像配置。**尚未製造、通電或完成負載試驗。**
 
 先在[線上檢視器](https://bally65.github.io/aster-humanoid/)搜尋 `M13F`。點「只看此件」可檢查前掌肩銷，再點「查看鎖入件」會跳到 `M16P` 搖臂。模型約 27 MiB，初次載入需要一點時間。
+
+![同一份 CAD 的正面、背面和上半身放大圖](docs/assembly.jpg)
 
 ## 取得 v0.1.0
 
