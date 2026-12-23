@@ -1,0 +1,176 @@
+<mujoco model="ASTER_STAGE01_FREE">
+  <compiler angle="radian" inertiafromgeom="false" />
+  <option timestep="0.0005" gravity="0 0 -9.80665" integrator="implicitfast" cone="elliptic" />
+  <worldbody>
+    <geom name="ground" type="plane" size="3 3 .05" contype="1" conaffinity="2" friction=".85 .003 .0001" />
+    <body name="PI" pos="0 0 0.9">
+      <inertial mass="5.714183132136485" pos="0.0001956295626615 0.0005828159370735 0.00373020125471" fullinertia="0.02106872716313 0.03876675545896 0.03267654566604 -2.815618376439e-05 -0.0001159625469014 -0.0006387984749786" />
+      <freejoint name="root" />
+      <geom type="sphere" pos="0.0001956295626615 0.0005828159370735 0.00373020125471" size=".012" contype="0" conaffinity="0" />
+      <body name="HL" pos="0.085 0.009 0">
+        <inertial mass="0.5803414440639824" pos="0.02199687267069 -0.001593946027487 -0.06071494386874" fullinertia="0.001450879793529 0.001616272126274 0.0004325380994723 -3.413666888244e-05 -0.0004516923145567 -5.263909792234e-05" />
+        <joint name="joint_HL" type="hinge" axis="-1 -0 -0" limited="false" armature="0.004" />
+        <geom type="sphere" pos="0.02199687267069 -0.001593946027487 -0.06071494386874" size=".012" contype="0" conaffinity="0" />
+        <body name="Ab" pos="0.006 -0.034 -0.096">
+          <inertial mass="0.41232342062591804" pos="-0.003139772196998 0.0152591467181 -0.04837816388416" fullinertia="0.0004358660953804 0.0004063192819323 0.000185136191681 6.840116055481e-06 -1.653217010895e-05 9.538688931093e-05" />
+          <joint name="joint_Ab" type="hinge" axis="-0 -1 -0" limited="false" armature="0.002" />
+          <geom type="sphere" pos="-0.003139772196998 0.0152591467181 -0.04837816388416" size=".012" contype="0" conaffinity="0" />
+          <body name="Th" pos="-0.004 0.021 -0.092">
+            <inertial mass="1.642887142288429" pos="-0.000117023532225 -0.005154135708766 -0.06762714408916" fullinertia="0.004012978220973 0.003812586159942 0.001730501038247 1.048516067463e-06 -1.124233760889e-05 -1.866623036747e-06" />
+            <joint name="joint_Th" type="hinge" axis="0 0 1" limited="false" armature="0.001" />
+            <geom type="sphere" pos="-0.000117023532225 -0.005154135708766 -0.06762714408916" size=".012" contype="0" conaffinity="0" />
+            <body name="Sh" pos="0 0.002 -0.165">
+              <inertial mass="2.737048399635083" pos="0.003621775503908 0.01844994815723 -0.168337211304" fullinertia="0.03361865091925 0.03425764868659 0.002982519295515 -0.0002984930282894 0.002593148124263 0.002366306668819" />
+              <joint name="joint_Sh" type="hinge" axis="1 0 0" limited="false" armature="0.009" />
+              <geom type="sphere" pos="0.003621775503908 0.01844994815723 -0.168337211304" size=".012" contype="0" conaffinity="0" />
+              <body name="Ax" pos="0.005 0.027 -0.405">
+                <inertial mass="0.0880010215303749" pos="-2.775557561563e-17 -6.938893903907e-18 -5.551115123126e-17" fullinertia="5.980254565801e-06 9.975453017987e-06 1.25606394708e-05 0 0 0" />
+                <joint name="joint_Ax" type="hinge" axis="1 0 0" limited="false" armature="0.089" />
+                <geom type="sphere" pos="-2.775557561563e-17 -6.938893903907e-18 -5.551115123126e-17" size=".012" contype="0" conaffinity="0" />
+                <body name="Ft" pos="0 0 0">
+                  <inertial mass="0.9161317423610134" pos="0.005561719073887 -0.02539842355984 -0.09399380740634" fullinertia="0.00253365185345 0.001586419086691 0.001767520767912 -3.140434541735e-05 1.392756698259e-05 -0.0004310284187082" />
+                  <joint name="joint_Ft" type="hinge" axis="0 1 0" limited="false" armature="0.067" />
+                  <geom name="Ft-1p0" type="sphere" pos="-0.028 0.035 -0.13" size=".012" friction=".85 .003 .0001" condim="3" contype="2" conaffinity="1" solref=".006 1" />
+                  <geom name="Ft-1p1" type="sphere" pos="-0.028 -0.09 -0.13" size=".012" friction=".85 .003 .0001" condim="3" contype="2" conaffinity="1" solref=".006 1" />
+                  <geom name="Ft1p0" type="sphere" pos="0.034 0.035 -0.13" size=".012" friction=".85 .003 .0001" condim="3" contype="2" conaffinity="1" solref=".006 1" />
+                  <geom name="Ft1p1" type="sphere" pos="0.034 -0.09 -0.13" size=".012" friction=".85 .003 .0001" condim="3" contype="2" conaffinity="1" solref=".006 1" />
+                  <body name="Toe" pos="0.003 -0.118 -0.1175">
+                    <inertial mass="0.11841958855569491" pos="-0.002598021481206 -0.02455276141073 -0.01198291874319" fullinertia="5.90587760257e-05 7.95471760966e-05 0.0001035583291527 4.521966296292e-06 9.33669882232e-06 -1.016409235545e-05" />
+                    <joint name="joint_Toe" type="hinge" axis="-1 -0 -0" limited="false" armature="0.015520496074269079" />
+                    <geom name="Toe-1p0" type="sphere" pos="-0.031 -0.046 -0.0125" size=".012" friction=".85 .003 .0001" condim="3" contype="2" conaffinity="1" solref=".006 1" />
+                    <geom name="Toe1p0" type="sphere" pos="0.031 -0.046 -0.0125" size=".012" friction=".85 .003 .0001" condim="3" contype="2" conaffinity="1" solref=".006 1" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="HR" pos="-0.085 0.009 0">
+        <inertial mass="0.5803414440639825" pos="-0.02199687267069 -0.001593946027487 -0.06071494386874" fullinertia="0.001450879793528 0.001616272126301 0.0004325380994936 3.4136668866e-05 0.0004516923145361 -5.263909792147e-05" />
+        <joint name="joint_HR" type="hinge" axis="-1 0 0" limited="false" armature="0.004" />
+        <geom type="sphere" pos="-0.02199687267069 -0.001593946027487 -0.06071494386874" size=".012" contype="0" conaffinity="0" />
+        <body name="rt_Ab" pos="-0.006 -0.034 -0.096">
+          <inertial mass="0.41232342062591815" pos="0.003139772196998 0.0152591467181 -0.04837816388416" fullinertia="0.0004358660953804 0.0004063192819323 0.000185136191681 -6.840116055481e-06 1.653217010895e-05 9.538688931093e-05" />
+          <joint name="joint_rt_Ab" type="hinge" axis="-0 1 0" limited="false" armature="0.002" />
+          <geom type="sphere" pos="0.003139772196998 0.0152591467181 -0.04837816388416" size=".012" contype="0" conaffinity="0" />
+          <body name="rt_Th" pos="0.004 0.021 -0.092">
+            <inertial mass="1.6428871422884277" pos="0.000117023532225 -0.005154135708766 -0.06762714408916" fullinertia="0.004012978220975 0.003812586159942 0.001730501038254 -1.048516061611e-06 1.124233760731e-05 -1.86662304435e-06" />
+            <joint name="joint_rt_Th" type="hinge" axis="0 -0 -1" limited="false" armature="0.001" />
+            <geom type="sphere" pos="0.000117023532225 -0.005154135708766 -0.06762714408916" size=".012" contype="0" conaffinity="0" />
+            <body name="rt_Sh" pos="0 0.002 -0.165">
+              <inertial mass="2.73704839963508" pos="-0.003621775503908 0.01844994815723 -0.168337211304" fullinertia="0.0336186509245 0.03425764869179 0.002982519295565 0.0002984930282879 -0.00259314812425 0.002366306668445" />
+              <joint name="joint_rt_Sh" type="hinge" axis="1 -0 -0" limited="false" armature="0.009" />
+              <geom type="sphere" pos="-0.003621775503908 0.01844994815723 -0.168337211304" size=".012" contype="0" conaffinity="0" />
+              <body name="rt_Ax" pos="-0.005 0.027 -0.405">
+                <inertial mass="0.08800102153037488" pos="1.387778780781e-17 -6.938893903907e-18 -5.551115123126e-17" fullinertia="5.980254565801e-06 9.975453017987e-06 1.25606394708e-05 0 0 0" />
+                <joint name="joint_rt_Ax" type="hinge" axis="1 -0 -0" limited="false" armature="0.089" />
+                <geom type="sphere" pos="1.387778780781e-17 -6.938893903907e-18 -5.551115123126e-17" size=".012" contype="0" conaffinity="0" />
+                <body name="rt_Ft" pos="0 0 0">
+                  <inertial mass="0.9161317423610136" pos="-0.005561719073887 -0.02539842355984 -0.09399380740634" fullinertia="0.00253365185345 0.001586419086691 0.001767520767912 3.140434541735e-05 -1.392756698259e-05 -0.0004310284187082" />
+                  <joint name="joint_rt_Ft" type="hinge" axis="0 -1 -0" limited="false" armature="0.067" />
+                  <geom name="rt_Ft-1p0" type="sphere" pos="-0.034 0.035 -0.13" size=".012" friction=".85 .003 .0001" condim="3" contype="2" conaffinity="1" solref=".006 1" />
+                  <geom name="rt_Ft-1p1" type="sphere" pos="-0.034 -0.09 -0.13" size=".012" friction=".85 .003 .0001" condim="3" contype="2" conaffinity="1" solref=".006 1" />
+                  <geom name="rt_Ft1p0" type="sphere" pos="0.028 0.035 -0.13" size=".012" friction=".85 .003 .0001" condim="3" contype="2" conaffinity="1" solref=".006 1" />
+                  <geom name="rt_Ft1p1" type="sphere" pos="0.028 -0.09 -0.13" size=".012" friction=".85 .003 .0001" condim="3" contype="2" conaffinity="1" solref=".006 1" />
+                  <body name="rt_Toe" pos="-0.003 -0.118 -0.1175">
+                    <inertial mass="0.1184195885556949" pos="0.002598021481206 -0.02455276141073 -0.01198291874319" fullinertia="5.90587760257e-05 7.95471760966e-05 0.0001035583291527 -4.521966296292e-06 -9.33669882232e-06 -1.016409235545e-05" />
+                    <joint name="joint_rt_Toe" type="hinge" axis="-1 0 0" limited="false" armature="0.015520496074269079" />
+                    <geom name="rt_Toe-1p0" type="sphere" pos="-0.031 -0.046 -0.0125" size=".012" friction=".85 .003 .0001" condim="3" contype="2" conaffinity="1" solref=".006 1" />
+                    <geom name="rt_Toe1p0" type="sphere" pos="0.031 -0.046 -0.0125" size=".012" friction=".85 .003 .0001" condim="3" contype="2" conaffinity="1" solref=".006 1" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="LY" pos="0 0.004 0.182">
+        <inertial mass="1.685532464814264" pos="0.0002433938407466 -0.00898043166584 -0.03432761095778" fullinertia="0.004972837489953 0.005298133522965 0.00172655901521 1.053095600449e-05 -1.811467961489e-05 0.0005517324669789" />
+        <joint name="joint_LY" type="hinge" axis="0 0 1" limited="false" armature="0.024" />
+        <geom type="sphere" pos="0.0002433938407466 -0.00898043166584 -0.03432761095778" size=".012" contype="0" conaffinity="0" />
+        <body name="LR" pos="0 0 0">
+          <inertial mass="1.2737068874663575" pos="-0.02263762839776 -0.02462149429525 0.08723443678438" fullinertia="0.004139860836883 0.00340008557462 0.001987652027728 -0.0003577825114298 0.0006215619677412 0.0009288885512715" />
+          <joint name="joint_LR" type="hinge" axis="0 1 0" limited="false" armature="0.042" />
+          <geom type="sphere" pos="-0.02263762839776 -0.02462149429525 0.08723443678438" size=".012" contype="0" conaffinity="0" />
+          <body name="BASE" pos="0 -0.038 0.109">
+            <inertial mass="7.457952840312922" pos="0.003789386450418 0.04062624492375 0.1725414525781" fullinertia="0.1084825833643 0.1152681713197 0.0250974134231 0.0009134955371151 0.004171034804552 -0.005882178278801" />
+            <joint name="joint_BASE" type="hinge" axis="1 0 0" limited="false" armature="0.055" />
+            <geom type="sphere" pos="0.003789386450418 0.04062624492375 0.1725414525781" size=".012" contype="0" conaffinity="0" />
+            <body name="SP" pos="0.152 0.055 0.163">
+              <inertial mass="0.6524682793082888" pos="-0.03293015921871 0.00816450274825 -0.001487644412812" fullinertia="0.0004448897475422 0.001147789825159 0.001134890405513 -0.0001067592533116 2.063185799817e-05 2.015715693124e-05" />
+              <joint name="joint_SP" type="hinge" axis="-1 -0 -0" limited="false" armature="0.055" />
+              <geom type="sphere" pos="-0.03293015921871 0.00816450274825 -0.001487644412812" size=".012" contype="0" conaffinity="0" />
+              <body name="SA" pos="0 -0.008 0">
+                <inertial mass="0.39243844863681715" pos="-8.611168340067e-05 0.007188151429918 -0.05081483491807" fullinertia="0.0003989942386425 0.0003872574126648 0.0002006964643462 -1.92104347809e-07 1.652842899713e-06 4.892095542361e-05" />
+                <joint name="joint_SA" type="hinge" axis="-0 -1 -0" limited="false" armature="0.012" />
+                <geom type="sphere" pos="-8.611168340067e-05 0.007188151429918 -0.05081483491807" size=".012" contype="0" conaffinity="0" />
+                <body name="U" pos="0.017 0.01 -0.242">
+                  <inertial mass="0.6750073443636497" pos="-0.008660301543071 -0.008292300173334 0.09461402451468" fullinertia="0.001535580868058 0.001483492746683 0.0004113584515342 3.357617357307e-06 0.000100127935772 -2.144513050107e-05" />
+                  <joint name="joint_U" type="hinge" axis="-0.09410831331851 0 0.9955619646031" limited="false" armature="0.012" />
+                  <geom type="sphere" pos="-0.008660301543071 -0.008292300173334 0.09461402451468" size=".012" contype="0" conaffinity="0" />
+                  <body name="E" pos="0 -0.018 0">
+                    <inertial mass="0.31347315595932523" pos="0.01178139613555 -0.005783110207582 -0.0355017815288" fullinertia="0.0003431337338898 0.000357049754756 0.0001720061390686 1.409484291153e-05 5.939135461434e-05 -3.869452670849e-05" />
+                    <joint name="joint_E" type="hinge" axis="-0.9955619646031 -0 -0.09410831331851" limited="false" armature="10.07784946483766" />
+                    <geom type="sphere" pos="0.01178139613555 -0.005783110207582 -0.0355017815288" size=".012" contype="0" conaffinity="0" />
+                    <body name="F" pos="0.044 -0.034 -0.23">
+                      <inertial mass="0.47062870112964467" pos="-0.0124647944341 0.01226265918107 0.08853847439656" fullinertia="0.001069810677642 0.001035576730752 0.000281467576289 2.116699958043e-05 0.00014496014108 -0.0001073929095601" />
+                      <joint name="joint_F" type="hinge" axis="-0.1434926219912 0.1325996142139 0.9807278979128" limited="false" armature="0.002" />
+                      <geom type="sphere" pos="-0.0124647944341 0.01226265918107 0.08853847439656" size=".012" contype="0" conaffinity="0" />
+                      <body name="W" pos="0 0 0">
+                        <inertial mass="0.03843351779282782" pos="-0.001061718206094 -0.0004747657452937 0.01360859723324" fullinertia="4.586424831475e-05 4.590244367637e-05 3.990934004799e-05 -1.441868143855e-07 4.351813976972e-07 -1.939326681089e-07" />
+                        <joint name="joint_W" type="hinge" axis="0 0.9909831997148 -0.1339861854183" limited="false" armature="33.01509693616445" />
+                        <geom type="sphere" pos="-0.001061718206094 -0.0004747657452937 0.01360859723324" size=".012" contype="0" conaffinity="0" />
+                        <body name="H" pos="0 0 0">
+                          <inertial mass="0.18521967921779112" pos="0.001536870869674 -0.01001000464844 -0.0545165758945" fullinertia="0.000235991854375 0.0002199812985188 9.232638163617e-05 -5.826827369068e-06 -9.821722077991e-06 -1.366665189822e-05" />
+                          <joint name="joint_H" type="hinge" axis="1 0 0" limited="false" armature="34.000203094562984" />
+                          <geom type="sphere" pos="0.001536870869674 -0.01001000464844 -0.0545165758945" size=".012" contype="0" conaffinity="0" />
+                          <site name="palm" pos="0 -0.008307143495934 -0.06144095838232" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="rt_SP" pos="-0.152 0.055 0.163">
+              <inertial mass="0.6524682793082888" pos="0.03293015921871 0.00816450274825 -0.001487644412812" fullinertia="0.0004448897475196 0.001147789825148 0.001134890405548 0.0001067592533255 -2.063185801519e-05 2.015715693705e-05" />
+              <joint name="joint_rt_SP" type="hinge" axis="-1 0 0" limited="false" armature="0.055" />
+              <geom type="sphere" pos="0.03293015921871 0.00816450274825 -0.001487644412812" size=".012" contype="0" conaffinity="0" />
+              <body name="rt_SA" pos="0 -0.008 0">
+                <inertial mass="0.39243844863681715" pos="8.611168340064e-05 0.007188151429918 -0.05081483491807" fullinertia="0.0003989942380432 0.0003872574110548 0.0002006964716396 1.921060917009e-07 -1.652841629785e-06 4.892095308943e-05" />
+                <joint name="joint_rt_SA" type="hinge" axis="-0 1 0" limited="false" armature="0.012" />
+                <geom type="sphere" pos="8.611168340064e-05 0.007188151429918 -0.05081483491807" size=".012" contype="0" conaffinity="0" />
+                <body name="rt_U" pos="-0.017 0.01 -0.242">
+                  <inertial mass="0.6750073443636497" pos="0.008814100351516 -0.008166434943626 0.09624153316564" fullinertia="0.00141775113275 0.001362401527633 0.0004125913850637 -3.905207113418e-06 -8.908776984252e-05 -2.698020008718e-05" />
+                  <joint name="joint_rt_U" type="hinge" axis="-0.09410831331851 -0 -0.9955619646031" limited="false" armature="0.012" />
+                  <geom type="sphere" pos="0.008814100351516 -0.008166434943626 0.09624153316564" size=".012" contype="0" conaffinity="0" />
+                  <body name="rt_E" pos="0 -0.018 0">
+                    <inertial mass="0.3134731559593251" pos="-0.01178139613555 -0.005783110207582 -0.0355017815288" fullinertia="0.0003431337360275 0.0003570497543733 0.0001720061366907 -1.409484078926e-05 -5.939135181734e-05 -3.869452732142e-05" />
+                    <joint name="joint_rt_E" type="hinge" axis="-0.9955619646031 0 0.09410831331851" limited="false" armature="1694.7657436939137" />
+                    <geom type="sphere" pos="-0.01178139613555 -0.005783110207582 -0.0355017815288" size=".012" contype="0" conaffinity="0" />
+                    <body name="rt_F" pos="-0.044 -0.034 -0.23">
+                      <inertial mass="0.4706287011296447" pos="0.01246335813601 0.01226035289341 0.08852402763261" fullinertia="0.0010705686157 0.00103633710535 0.0002814795337173 -2.118108899767e-05 -0.0001450702389654 -0.0001074589081006" />
+                      <joint name="joint_rt_F" type="hinge" axis="-0.1434926219912 -0.1325996142139 -0.9807278979128" limited="false" armature="0.002" />
+                      <geom type="sphere" pos="0.01246335813601 0.01226035289341 0.08852402763261" size=".012" contype="0" conaffinity="0" />
+                      <body name="rt_W" pos="0 0 0">
+                        <inertial mass="0.038433517792827825" pos="0.001061718206094 -0.0004747657452938 0.01360859723324" fullinertia="4.586424832588e-05 4.590244368656e-05 3.990934004901e-05 1.441868137327e-07 -4.351814000963e-07 -1.939326706611e-07" />
+                        <joint name="joint_rt_W" type="hinge" axis="0 -0.9909831997148 0.1339861854183" limited="false" armature="32.81946893881848" />
+                        <geom type="sphere" pos="0.001061718206094 -0.0004747657452938 0.01360859723324" size=".012" contype="0" conaffinity="0" />
+                        <body name="rt_H" pos="0 0 0">
+                          <inertial mass="0.1852196792177911" pos="-0.002294726192461 -0.0100483709839 -0.05478129461422" fullinertia="0.0002401508813369 0.0002198747530161 8.858303035811e-05 3.495414666109e-06 4.006831364971e-06 -1.493717017245e-05" />
+                          <joint name="joint_rt_H" type="hinge" axis="1 -0 -0" limited="false" armature="33.96101338364737" />
+                          <geom type="sphere" pos="-0.002294726192461 -0.0100483709839 -0.05478129461422" size=".012" contype="0" conaffinity="0" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

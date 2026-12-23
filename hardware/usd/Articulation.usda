@@ -1,0 +1,2697 @@
+#usda 1.0
+(
+    defaultPrim = "ASTER"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "ASTER"
+{
+    def Material "FootSurface" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 0.85
+        float physics:restitution = 0
+        float physics:staticFriction = 0.85
+    }
+
+    def Xform "PI" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.00019562956, 0.00058281596, 0.0037302012)
+        float3 physics:diagonalInertia = (0.021067502, 0.032611474, 0.038833052)
+        float physics:mass = 5.7141833
+        quatf physics:principalAxes = (0.7426827, 0.66962373, -0.003094563, 0.0041063954)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, -0.004374745301902294, 0.8932563066482544)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_PI" (
+            prepend references = @./Mechanism.usdc@</B03/PI>
+        )
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "CXW_HI"
+            {
+                token visibility = "invisible"
+            }
+
+            over "CXW_PLP"
+            {
+                token visibility = "invisible"
+            }
+
+            over "CXW_PRP"
+            {
+                token visibility = "invisible"
+            }
+
+            over "CXW_T1P"
+            {
+                token visibility = "invisible"
+            }
+
+            over "LG_bus0"
+            {
+                token visibility = "invisible"
+            }
+
+            over "X_LG_bus0"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_Pack" (
+            prepend references = @./Mechanism.usdc@</B03/Pack>
+        )
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "B05"
+            {
+                token visibility = "invisible"
+            }
+
+            over "B06"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_Latch" (
+            prepend references = @./Mechanism.usdc@</B03/Latch>
+        )
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "HL" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.021996872, -0.001593946, -0.060714945)
+        float3 physics:diagonalInertia = (0.00025829163, 0.0016073773, 0.001634021)
+        float physics:mass = 0.58034146
+        quatf physics:principalAxes = (0.5374824, 0.18338628, 0.76526254, -0.30307657)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.99904543, -0.043683484, 0, 0)
+        double3 xformOp:translate = (0.085, 0.004625254698097706, 0.8932563066482544)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_HL" (
+            prepend references = @./Mechanism.usdc@</B03/HL>
+        )
+        {
+            quatf xformOp:orient = (1, 3.469447e-18, 0, 0)
+            double3 xformOp:translate = (-0.085, -0.009000000000000001, -0.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "LG_bus1"
+            {
+                token visibility = "invisible"
+            }
+
+            over "LG_HRLN"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def "Joints"
+    {
+        def PhysicsRevoluteJoint "jHL"
+        {
+            custom double aster:armature = 0.004
+            custom double aster:referenceAngleDeg = 5.007352126301156
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/PI>
+            rel physics:body1 = </ASTER/HL>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0.085, 0.009, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (6.123234e-17, 0, 1, 0)
+            quatf physics:localRot1 = (6.117389e-17, 2.674842e-18, 0.99904543, 0.043683484)
+            float physics:lowerLimit = -35.00735
+            float physics:upperLimit = 82.992645
+        }
+
+        def PhysicsRevoluteJoint "jAb"
+        {
+            custom double aster:armature = 0.002
+            custom double aster:referenceAngleDeg = 0
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </ASTER/HL>
+            rel physics:body1 = </ASTER/Ab>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0.006, -0.034, -0.096)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (6.123234e-17, 0, 0, 1)
+            quatf physics:localRot1 = (6.123234e-17, 3.698383e-36, 0, 1)
+            float physics:lowerLimit = -12
+            float physics:upperLimit = 35
+        }
+
+        def PhysicsRevoluteJoint "jTh"
+        {
+            custom double aster:armature = 0.001
+            custom double aster:referenceAngleDeg = 0
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </ASTER/Ab>
+            rel physics:body1 = </ASTER/Th>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-0.004, 0.021, -0.092)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -32
+            float physics:upperLimit = 32
+        }
+
+        def PhysicsRevoluteJoint "jSh"
+        {
+            custom double aster:armature = 0.009
+            custom double aster:referenceAngleDeg = 9.99999970909292
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/Th>
+            rel physics:body1 = </ASTER/Sh>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0, 0.002, -0.165)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (0.9961947, -0.08715574, 0, 0)
+            float physics:lowerLimit = -10
+            float physics:upperLimit = 115
+        }
+
+        def PhysicsRevoluteJoint "jAx"
+        {
+            custom double aster:armature = 0.089
+            custom double aster:referenceAngleDeg = -4.992648009678588
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/Sh>
+            rel physics:body1 = </ASTER/Ax>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0.005, 0.027, -0.405)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (0.99905103, 0.04355529, 0, 0)
+            float physics:lowerLimit = -25.007353
+            float physics:upperLimit = 59.99265
+        }
+
+        def PhysicsRevoluteJoint "jFt"
+        {
+            custom double aster:armature = 0.067
+            custom double aster:referenceAngleDeg = 0
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </ASTER/Ax>
+            rel physics:body1 = </ASTER/Ft>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -16
+            float physics:upperLimit = 22
+        }
+
+        def PhysicsRevoluteJoint "jToe"
+        {
+            custom double aster:armature = 0.015520496074269079
+            custom double aster:referenceAngleDeg = 0
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/Ft>
+            rel physics:body1 = </ASTER/Toe>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0.003, -0.118, -0.1175)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (6.123234e-17, 0, 1, 0)
+            quatf physics:localRot1 = (6.123234e-17, 0, 1, 0)
+            float physics:lowerLimit = -4
+            float physics:upperLimit = 15
+        }
+
+        def PhysicsRevoluteJoint "jHR"
+        {
+            custom double aster:armature = 0.004
+            custom double aster:referenceAngleDeg = 5.007352126301156
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/PI>
+            rel physics:body1 = </ASTER/HR>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-0.085, 0.009, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (6.123234e-17, 0, 1, 0)
+            quatf physics:localRot1 = (6.117389e-17, 2.674842e-18, 0.99904543, 0.043683484)
+            float physics:lowerLimit = -35.00735
+            float physics:upperLimit = 82.992645
+        }
+
+        def PhysicsRevoluteJoint "jrt_Ab"
+        {
+            custom double aster:armature = 0.002
+            custom double aster:referenceAngleDeg = 0
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </ASTER/HR>
+            rel physics:body1 = </ASTER/rt_Ab>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-0.006, -0.034, -0.096)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -12
+            float physics:upperLimit = 35
+        }
+
+        def PhysicsRevoluteJoint "jrt_Th"
+        {
+            custom double aster:armature = 0.001
+            custom double aster:referenceAngleDeg = 0
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </ASTER/rt_Ab>
+            rel physics:body1 = </ASTER/rt_Th>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0.004, 0.021, -0.092)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (6.123234e-17, 1, 0, 0)
+            quatf physics:localRot1 = (6.123234e-17, 1, 0, 0)
+            float physics:lowerLimit = -32
+            float physics:upperLimit = 32
+        }
+
+        def PhysicsRevoluteJoint "jrt_Sh"
+        {
+            custom double aster:armature = 0.009
+            custom double aster:referenceAngleDeg = 9.99999970909292
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/rt_Th>
+            rel physics:body1 = </ASTER/rt_Sh>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0, 0.002, -0.165)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (0.9961947, -0.08715574, 0, 0)
+            float physics:lowerLimit = -10
+            float physics:upperLimit = 115
+        }
+
+        def PhysicsRevoluteJoint "jrt_Ax"
+        {
+            custom double aster:armature = 0.089
+            custom double aster:referenceAngleDeg = -4.992648009678588
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/rt_Sh>
+            rel physics:body1 = </ASTER/rt_Ax>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-0.005, 0.027, -0.405)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (0.99905103, 0.04355529, 0, 0)
+            float physics:lowerLimit = -25.007353
+            float physics:upperLimit = 59.99265
+        }
+
+        def PhysicsRevoluteJoint "jrt_Ft"
+        {
+            custom double aster:armature = 0.067
+            custom double aster:referenceAngleDeg = 0
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </ASTER/rt_Ax>
+            rel physics:body1 = </ASTER/rt_Ft>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (6.123234e-17, 0, 0, 1)
+            quatf physics:localRot1 = (6.123234e-17, 0, 0, 1)
+            float physics:lowerLimit = -16
+            float physics:upperLimit = 22
+        }
+
+        def PhysicsRevoluteJoint "jrt_Toe"
+        {
+            custom double aster:armature = 0.015520496074269079
+            custom double aster:referenceAngleDeg = 0
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/rt_Ft>
+            rel physics:body1 = </ASTER/rt_Toe>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-0.003, -0.118, -0.1175)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (6.123234e-17, 0, 1, 0)
+            quatf physics:localRot1 = (6.123234e-17, 0, 1, 0)
+            float physics:lowerLimit = -4
+            float physics:upperLimit = 15
+        }
+
+        def PhysicsRevoluteJoint "jLY"
+        {
+            custom double aster:armature = 0.024
+            custom double aster:referenceAngleDeg = -11.343736975455379
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </ASTER/PI>
+            rel physics:body1 = </ASTER/LY>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0, 0.004, 0.182)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (0.9951042, 0, 0, 0.09883118)
+            float physics:lowerLimit = -6.656263
+            float physics:upperLimit = 29.343737
+        }
+
+        def PhysicsRevoluteJoint "jLR"
+        {
+            custom double aster:armature = 0.042
+            custom double aster:referenceAngleDeg = 2.5963008988153558
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </ASTER/LY>
+            rel physics:body1 = </ASTER/LR>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-6.8792716e-18, -1.8330134e-18, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (0.99974334, -2.7407996e-19, -0.02265506, -4.686563e-18)
+            float physics:lowerLimit = -14.596301
+            float physics:upperLimit = 9.403699
+        }
+
+        def PhysicsRevoluteJoint "jBASE"
+        {
+            custom double aster:armature = 0.055
+            custom double aster:referenceAngleDeg = 7.999981155008848
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/LR>
+            rel physics:body1 = </ASTER/BASE>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (1.04718675e-17, -0.038, 0.109)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (0.9975641, -0.06975631, 5.5972096e-19, -2.7020407e-18)
+            float physics:lowerLimit = -16.99998
+            float physics:upperLimit = 1.0000188
+        }
+
+        def PhysicsRevoluteJoint "jSP"
+        {
+            custom double aster:armature = 0.055
+            custom double aster:referenceAngleDeg = 5.856330552868577
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/BASE>
+            rel physics:body1 = </ASTER/SP>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0.152, 0.055, 0.163)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (6.123234e-17, 0, 1, 0)
+            quatf physics:localRot1 = (6.027965e-17, -6.3526532e-18, 0.99869436, 0.05108388)
+            float physics:lowerLimit = -5.8563304
+            float physics:upperLimit = 97.14367
+        }
+
+        def PhysicsRevoluteJoint "jSA"
+        {
+            custom double aster:armature = 0.012
+            custom double aster:referenceAngleDeg = 0.1972064377399782
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </ASTER/SP>
+            rel physics:body1 = </ASTER/SA>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (1.6381609e-17, -0.008, -1.4491222e-16)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (6.123234e-17, 0, 0, 1)
+            quatf physics:localRot1 = (5.843154e-17, 0.00172095, 5.749742e-19, 0.9999985)
+            float physics:lowerLimit = -0.19720644
+            float physics:upperLimit = 66.802795
+        }
+
+        def PhysicsRevoluteJoint "jU"
+        {
+            custom double aster:armature = 0.012
+            custom double aster:referenceAngleDeg = 17.350164350429573
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </ASTER/SA>
+            rel physics:body1 = </ASTER/U>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0.017, 0.01, -0.242)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.99888986, 0, -0.047106452, 0)
+            quatf physics:localRot1 = (0.98746216, 0.007105109, -0.046567533, -0.15066347)
+            float physics:lowerLimit = -47.350163
+            float physics:upperLimit = 27.649836
+        }
+
+        def PhysicsRevoluteJoint "jE"
+        {
+            custom double aster:armature = 10.07784946483766
+            custom double aster:referenceAngleDeg = 90.1999767829978
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/U>
+            rel physics:body1 = </ASTER/E>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (1.6216616e-17, -0.018, 3.490672e-16)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.047106452, 0, 0.99888986, 0)
+            quatf physics:localRot1 = (0.03325111, -0.03336737, 0.7050881, 0.7075533)
+            float physics:lowerLimit = -90.199974
+            float physics:upperLimit = 12.800023
+        }
+
+        def PhysicsRevoluteJoint "jF"
+        {
+            custom double aster:armature = 0.002
+            custom double aster:referenceAngleDeg = 0.5337870209601656
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </ASTER/E>
+            rel physics:body1 = </ASTER/F>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0.044, -0.034, -0.23)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9951703, -0.06662157, -0.07209451, 0)
+            quatf physics:localRot1 = (0.9951595, -0.06628502, -0.07240406, -0.0046356563)
+            float physics:lowerLimit = -85.53379
+            float physics:upperLimit = 96.46621
+        }
+
+        def PhysicsRevoluteJoint "jW"
+        {
+            custom double aster:armature = 33.01509693616445
+            custom double aster:referenceAngleDeg = -0.4199999914104407
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </ASTER/F>
+            rel physics:body1 = </ASTER/W>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (2.9078575e-17, 3.8437077e-18, 1.1345551e-16)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.99774325, -0.06714462, 0, 0)
+            quatf physics:localRot1 = (0.9977366, -0.06714417, 0.0036569117, -0.00024609733)
+            float physics:lowerLimit = -39.58
+            float physics:upperLimit = 38.42
+        }
+
+        def PhysicsRevoluteJoint "jH"
+        {
+            custom double aster:armature = 34.000203094562984
+            custom double aster:referenceAngleDeg = 0.2699999925723957
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/W>
+            rel physics:body1 = </ASTER/H>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-2.175236e-17, -2.3571135e-16, -3.3585095e-16)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (0.9999972, -0.0023561923, 6.7202287e-18, -2.0296702e-18)
+            float physics:lowerLimit = -18.27
+            float physics:upperLimit = 23.73
+        }
+
+        def PhysicsRevoluteJoint "jrt_SP"
+        {
+            custom double aster:armature = 0.055
+            custom double aster:referenceAngleDeg = 7.999999938029066
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/BASE>
+            rel physics:body1 = </ASTER/rt_SP>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-0.152, 0.055, 0.163)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (6.123234e-17, 0, 1, 0)
+            quatf physics:localRot1 = (6.1758985e-17, 7.022344e-18, 0.9975641, 0.06975647)
+            float physics:lowerLimit = -8
+            float physics:upperLimit = 95
+        }
+
+        def PhysicsRevoluteJoint "jrt_SA"
+        {
+            custom double aster:armature = 0.012
+            custom double aster:referenceAngleDeg = 6.000000166965211
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </ASTER/rt_SP>
+            rel physics:body1 = </ASTER/rt_SA>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-1.458904e-17, -0.008, -2.1966386e-16)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (0.9986295, 1.0340951e-17, -0.05233596, 9.298935e-18)
+            float physics:lowerLimit = -6
+            float physics:upperLimit = 61
+        }
+
+        def PhysicsRevoluteJoint "jrt_U"
+        {
+            custom double aster:armature = 0.012
+            custom double aster:referenceAngleDeg = -7.000000052497138
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </ASTER/rt_SA>
+            rel physics:body1 = </ASTER/rt_U>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-0.017, 0.01, -0.242)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.047106452, 0, 0.99888986, 0)
+            quatf physics:localRot1 = (-0.047018588, 0.060980767, 0.99702674, -0.00287578)
+            float physics:lowerLimit = -23
+            float physics:upperLimit = 52
+        }
+
+        def PhysicsRevoluteJoint "jrt_E"
+        {
+            custom double aster:armature = 1694.7657436939137
+            custom double aster:referenceAngleDeg = 50.0000002530119
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/rt_U>
+            rel physics:body1 = </ASTER/rt_E>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-2.990325e-17, -0.018, 1.00129307e-16)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.047106452, 0, 0.99888986, 0)
+            quatf physics:localRot1 = (-0.042692944, 0.019908046, 0.9053017, 0.4221491)
+            float physics:lowerLimit = -50
+            float physics:upperLimit = 53
+        }
+
+        def PhysicsRevoluteJoint "jrt_F"
+        {
+            custom double aster:armature = 0.002
+            custom double aster:referenceAngleDeg = -4.99999985454646
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </ASTER/rt_E>
+            rel physics:body1 = </ASTER/rt_F>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-0.044, -0.034, -0.23)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.09816339, -0.6754026, 0.73088664, 0)
+            quatf physics:localRot1 = (-0.09806996, -0.64287895, 0.75965166, -0.004281827)
+            float physics:lowerLimit = -80
+            float physics:upperLimit = 102
+        }
+
+        def PhysicsRevoluteJoint "jrt_W"
+        {
+            custom double aster:armature = 32.81946893881848
+            custom double aster:referenceAngleDeg = 0
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </ASTER/rt_F>
+            rel physics:body1 = </ASTER/rt_W>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (-5.501403e-17, 1.2088596e-17, -7.648324e-18)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.06714462, 0.99774325, 0, 0)
+            quatf physics:localRot1 = (0.06714462, 0.99774325, -3.3241399e-18, -2.7393474e-19)
+            float physics:lowerLimit = -40
+            float physics:upperLimit = 38
+        }
+
+        def PhysicsRevoluteJoint "jrt_H"
+        {
+            custom double aster:armature = 33.96101338364737
+            custom double aster:referenceAngleDeg = 0
+            uniform token physics:axis = "X"
+            rel physics:body0 = </ASTER/rt_W>
+            rel physics:body1 = </ASTER/rt_H>
+            bool physics:collisionEnabled = 0
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -18
+            float physics:upperLimit = 24
+        }
+    }
+
+    def Xform "Ab" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.0031397722, 0.015259147, -0.048378162)
+        float3 physics:diagonalInertia = (0.00014857, 0.00043689206, 0.00044185948)
+        float physics:mass = 0.41232342
+        quatf physics:principalAxes = (-0.5695375, 0.45462498, 0.35274464, 0.58695346)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.99904543, -0.043683484, 0, 0)
+        double3 xformOp:translate = (0.091, -0.03762420747634424, 0.8005903315226971)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_Ab" (
+            prepend references = @./Mechanism.usdc@</B03/Ab>
+        )
+        {
+            quatf xformOp:orient = (1, 3.469447e-18, 0, 0)
+            double3 xformOp:translate = (-0.091, 0.025, -0.8039999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "LG_HYLN"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "Th" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.000117023534, -0.0051541356, -0.06762715)
+        float3 physics:diagonalInertia = (0.001730444, 0.0038125822, 0.004013039)
+        float physics:mass = 1.6428871
+        quatf physics:principalAxes = (0.70536005, -0.0021777852, 0.7088441, 0.0015548231)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.99904543, -0.043683484, 0, 0)
+        double3 xformOp:translate = (0.08700000000000001, -0.024734442521297303, 0.7071084939316247)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_Th" (
+            prepend references = @./Mechanism.usdc@</B03/Th>
+        )
+        {
+            quatf xformOp:orient = (1, 3.469447e-18, 0, 0)
+            double3 xformOp:translate = (-0.08700000000000001, 0.004000000000000001, -0.7119999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "LG_bus2"
+            {
+                token visibility = "invisible"
+            }
+
+            over "LG_KMLP"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_KP" (
+            prepend references = @./Mechanism.usdc@</B03/KP>
+        )
+        {
+            quatf xformOp:orient = (0.99223924, 0.1243437, 0, 0)
+            double3 xformOp:translate = (-0.08700000000000001, 0.16195675408323715, -0.6899497586148591)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "Sh" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0036215072, 0.018483808, -0.16790858)
+        float3 physics:diagonalInertia = (0.0025893706, 0.033568244, 0.034195483)
+        float physics:mass = 2.7370484
+        quatf physics:principalAxes = (-0.5327694, 0.41719517, 0.5435913, 0.49660194)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.99905103, 0.043555286, 0, 0)
+        double3 xformOp:translate = (0.08700000000000001, -0.037143864979532454, 0.5425636482686472)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_Sh" (
+            prepend references = @./Mechanism.usdc@</B03/Sh>
+        )
+        {
+            quatf xformOp:orient = (1, -3.469447e-18, 0, 0)
+            double3 xformOp:translate = (-0.08700000000000001, 0.002000000000000012, -0.5469999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "LG_bus3"
+            {
+                token visibility = "invisible"
+            }
+
+            over "LG_bus4"
+            {
+                token visibility = "invisible"
+            }
+
+            over "LG_ANIN"
+            {
+                token visibility = "invisible"
+            }
+
+            over "LG_ANON"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_BI" (
+            prepend references = @./Mechanism.usdc@</B03/BI>
+        )
+        {
+            quatf xformOp:orient = (1, -3.469447e-18, 0, 0)
+            double3 xformOp:translate = (-0.08700000000000001, 0.0020000000000000135, -0.5489298127109327)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_SI" (
+            prepend references = @./Mechanism.usdc@</B03/SI>
+        )
+        {
+            quatf xformOp:orient = (0.055097055, 4.3434065e-19, 3.474725e-18, 0.998481)
+            double3 xformOp:translate = (0.06295425237095455, 0.053725393428784796, -0.5469999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_DI" (
+            prepend references = @./Mechanism.usdc@</B03/DI>
+        )
+        {
+            quatf xformOp:orient = (0.999994, -0.0034639991, 4.3439695e-19, -1.0740188e-20)
+            double3 xformOp:translate = (-0.08700000000000001, 0.000004727785827884412, -0.5485418588541934)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_BO" (
+            prepend references = @./Mechanism.usdc@</B03/BO>
+        )
+        {
+            quatf xformOp:orient = (1, -3.469447e-18, 0, 0)
+            double3 xformOp:translate = (-0.08700000000000001, 0.002000000000000013, -0.5489298132818863)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_SO" (
+            prepend references = @./Mechanism.usdc@</B03/SO>
+        )
+        {
+            quatf xformOp:orient = (0.055096608, 4.343406e-19, 3.4747248e-18, 0.99848104)
+            double3 xformOp:translate = (0.15646949023227388, 0.04856525046570287, -0.5469999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_DO" (
+            prepend references = @./Mechanism.usdc@</B03/DO>
+        )
+        {
+            quatf xformOp:orient = (0.999994, -0.0034640327, -1.7691826e-21, -3.380439e-20)
+            double3 xformOp:translate = (-0.08700000000000001, 0.00000471909644817009, -0.5485418556540927)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "Ax" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-2.7755576e-17, -6.938894e-18, -5.551115e-17)
+        float3 physics:diagonalInertia = (0.0000059802546, 0.000009975453, 0.000012560639)
+        float physics:mass = 0.08800102
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (1, -3.7252903e-9, 0, 0)
+        double3 xformOp:translate = (0.092, 0.02499999573348754, 0.14145002275128746)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_Ax" (
+            prepend references = @./Mechanism.usdc@</B03/Ax>
+        )
+        {
+            quatf xformOp:orient = (1, 4.135903e-25, 0, 0)
+            double3 xformOp:translate = (-0.092, -0.024999999999999994, -0.14200000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "Ft" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.005561719, -0.025398424, -0.093993805)
+        float3 physics:diagonalInertia = (0.0012363448, 0.0021151702, 0.0025360766)
+        float physics:mass = 0.91613173
+        quatf physics:principalAxes = (-0.6305834, 0.32921618, 0.6450921, -0.27899355)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (1, -3.7252903e-9, 0, 0)
+        double3 xformOp:translate = (0.092, 0.02499999573348754, 0.14145002275128746)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Sphere "Pad_Ftm1p0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.012
+            token visibility = "invisible"
+            double3 xformOp:translate = (-0.028, 0.035, -0.13)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_Ftm1p1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.012
+            token visibility = "invisible"
+            double3 xformOp:translate = (-0.028, -0.09, -0.13)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_Ft1p0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.012
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.034, 0.035, -0.13)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_Ft1p1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.012
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.034, -0.09, -0.13)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Display_Ft" (
+            prepend references = @./Mechanism.usdc@</B03/Ft>
+        )
+        {
+            quatf xformOp:orient = (1, 4.135903e-25, 0, 0)
+            double3 xformOp:translate = (-0.092, -0.024999999999999994, -0.14200000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "LG_TM1N"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_TM" (
+            prepend references = @./Mechanism.usdc@</B03/TM>
+        )
+        {
+            quatf xformOp:orient = (1, 4.135903e-25, 0, 0)
+            double3 xformOp:translate = (-0.092, -0.024999999999999994, -0.14200000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_TL" (
+            prepend references = @./Mechanism.usdc@</B03/TL>
+        )
+        {
+            quatf xformOp:orient = (1, 3.4694478e-18, 0, 0)
+            double3 xformOp:translate = (-0.092, -0.02499999999999997, -0.14200000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "Toe" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.0025980214, -0.02455276, -0.011982919)
+        float3 physics:diagonalInertia = (0.00005534164, 0.00007844745, 0.00010837519)
+        float physics:mass = 0.11841959
+        quatf physics:principalAxes = (0.9724273, 0.14231934, 0.09971542, -0.15552215)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (1, -3.7252903e-9, 0, 0)
+        double3 xformOp:translate = (0.095, -0.09300000514195568, 0.02395002363045597)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Sphere "Pad_sample0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.00275
+            token visibility = "invisible"
+            double3 xformOp:translate = (-0.03, -0.003, -0.02175)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.00275
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.03, -0.003, -0.02175)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.00275
+            token visibility = "invisible"
+            double3 xformOp:translate = (-0.03, -0.010599999999999995, -0.02175)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.00275
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.03, -0.010599999999999995, -0.02175)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample4" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.002
+            token visibility = "invisible"
+            double3 xformOp:translate = (-0.03, -0.028, -0.020999999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample5" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.002
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.03, -0.028, -0.020999999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample6" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.002
+            token visibility = "invisible"
+            double3 xformOp:translate = (-0.03, -0.056, -0.020999999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample7" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.002
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.03, -0.056, -0.020999999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Display_Toe" (
+            prepend references = @./Mechanism.usdc@</B03/Toe>
+        )
+        {
+            quatf xformOp:orient = (1, 4.135903e-25, 0, 0)
+            double3 xformOp:translate = (-0.095, 0.093, -0.0245)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "HR" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.021996872, -0.001593946, -0.060714945)
+        float3 physics:diagonalInertia = (0.00025829163, 0.0016073773, 0.001634021)
+        float physics:mass = 0.58034146
+        quatf physics:principalAxes = (0.76526254, -0.30307657, 0.5374824, 0.18338628)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.99904543, -0.043683484, 0, 0)
+        double3 xformOp:translate = (-0.085, 0.004625254698097706, 0.8932563066482544)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_HR" (
+            prepend references = @./Mechanism.usdc@</B03/HR>
+        )
+        {
+            quatf xformOp:orient = (1, 3.469447e-18, 0, 0)
+            double3 xformOp:translate = (0.085, -0.009000000000000001, -0.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "X_LG_HRLN"
+            {
+                token visibility = "invisible"
+            }
+
+            over "X_LG_bus1"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "rt_Ab" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0031397722, 0.015259147, -0.048378162)
+        float3 physics:diagonalInertia = (0.00014857, 0.00043689206, 0.00044185948)
+        float physics:mass = 0.41232342
+        quatf physics:principalAxes = (0.58695346, -0.35274464, -0.45462498, -0.5695375)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.99904543, -0.043683484, 0, 0)
+        double3 xformOp:translate = (-0.091, -0.03762420747634424, 0.8005903315226971)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_rt_Ab" (
+            prepend references = @./Mechanism.usdc@</B03/rt_Ab>
+        )
+        {
+            quatf xformOp:orient = (1, 3.469447e-18, 0, 0)
+            double3 xformOp:translate = (0.091, 0.025, -0.8039999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "X_LG_HYLN"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "rt_Th" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.000117023534, -0.0051541356, -0.06762715)
+        float3 physics:diagonalInertia = (0.001730444, 0.0038125822, 0.004013039)
+        float physics:mass = 1.6428871
+        quatf physics:principalAxes = (0.7088441, 0.0015548231, 0.70536005, -0.0021777852)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.99904543, -0.043683484, 0, 0)
+        double3 xformOp:translate = (-0.08700000000000001, -0.024734442521297303, 0.7071084939316247)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_rt_Th" (
+            prepend references = @./Mechanism.usdc@</B03/rt_Th>
+        )
+        {
+            quatf xformOp:orient = (1, 3.469447e-18, 0, 0)
+            double3 xformOp:translate = (0.08700000000000001, 0.004000000000000001, -0.7119999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "X_LG_KMLP"
+            {
+                token visibility = "invisible"
+            }
+
+            over "X_LG_bus2"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_KP" (
+            prepend references = @./Mechanism.usdc@</B03/rt_KP>
+        )
+        {
+            quatf xformOp:orient = (0.99223924, 0.1243437, 0, 0)
+            double3 xformOp:translate = (0.08700000000000001, 0.16195675408323715, -0.6899497586148591)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "rt_Sh" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.0036215072, 0.018483808, -0.16790858)
+        float3 physics:diagonalInertia = (0.0025893706, 0.033568244, 0.034195483)
+        float physics:mass = 2.7370484
+        quatf physics:principalAxes = (-0.49660194, 0.5435913, 0.41719517, 0.5327694)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.99905103, 0.043555286, 0, 0)
+        double3 xformOp:translate = (-0.08700000000000001, -0.037143864979532454, 0.5425636482686472)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_rt_Sh" (
+            prepend references = @./Mechanism.usdc@</B03/rt_Sh>
+        )
+        {
+            quatf xformOp:orient = (1, -3.469447e-18, 0, 0)
+            double3 xformOp:translate = (0.08700000000000001, 0.002000000000000012, -0.5469999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "X_LG_ANIN"
+            {
+                token visibility = "invisible"
+            }
+
+            over "X_LG_ANON"
+            {
+                token visibility = "invisible"
+            }
+
+            over "X_LG_bus3"
+            {
+                token visibility = "invisible"
+            }
+
+            over "X_LG_bus4"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_BI" (
+            prepend references = @./Mechanism.usdc@</B03/rt_BI>
+        )
+        {
+            quatf xformOp:orient = (1, -3.469447e-18, 0, 0)
+            double3 xformOp:translate = (0.08700000000000001, 0.0020000000000000135, -0.5489298127109327)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_SI" (
+            prepend references = @./Mechanism.usdc@</B03/rt_SI>
+        )
+        {
+            quatf xformOp:orient = (-0.055097055, -4.3434065e-19, 3.474725e-18, 0.998481)
+            double3 xformOp:translate = (-0.06295425237095455, 0.053725393428784796, -0.5469999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_DI" (
+            prepend references = @./Mechanism.usdc@</B03/rt_DI>
+        )
+        {
+            quatf xformOp:orient = (0.999994, -0.0034639991, -4.3439695e-19, 1.0740188e-20)
+            double3 xformOp:translate = (0.08700000000000001, 0.000004727785827884412, -0.5485418588541934)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_BO" (
+            prepend references = @./Mechanism.usdc@</B03/rt_BO>
+        )
+        {
+            quatf xformOp:orient = (1, -3.469447e-18, 0, 0)
+            double3 xformOp:translate = (0.08700000000000001, 0.002000000000000013, -0.5489298132818863)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_SO" (
+            prepend references = @./Mechanism.usdc@</B03/rt_SO>
+        )
+        {
+            quatf xformOp:orient = (-0.055096608, -4.343406e-19, 3.4747248e-18, 0.99848104)
+            double3 xformOp:translate = (-0.15646949023227388, 0.04856525046570287, -0.5469999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_DO" (
+            prepend references = @./Mechanism.usdc@</B03/rt_DO>
+        )
+        {
+            quatf xformOp:orient = (0.999994, -0.0034640327, 1.7691826e-21, 3.380439e-20)
+            double3 xformOp:translate = (0.08700000000000001, 0.00000471909644817009, -0.5485418556540927)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "rt_Ax" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (1.3877788e-17, -6.938894e-18, -5.551115e-17)
+        float3 physics:diagonalInertia = (0.0000059802546, 0.000009975453, 0.000012560639)
+        float physics:mass = 0.08800102
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (1, -3.7252903e-9, 0, 0)
+        double3 xformOp:translate = (-0.092, 0.02499999573348754, 0.14145002275128746)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_rt_Ax" (
+            prepend references = @./Mechanism.usdc@</B03/rt_Ax>
+        )
+        {
+            quatf xformOp:orient = (1, 4.135903e-25, 0, 0)
+            double3 xformOp:translate = (0.092, -0.024999999999999994, -0.14200000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "rt_Ft" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.005561719, -0.025398424, -0.093993805)
+        float3 physics:diagonalInertia = (0.0012363448, 0.0021151702, 0.0025360766)
+        float physics:mass = 0.91613173
+        quatf physics:principalAxes = (0.6450921, -0.27899355, -0.6305834, 0.32921618)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (1, -3.7252903e-9, 0, 0)
+        double3 xformOp:translate = (-0.092, 0.02499999573348754, 0.14145002275128746)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Sphere "Pad_rt_Ftm1p0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.012
+            token visibility = "invisible"
+            double3 xformOp:translate = (-0.034, 0.035, -0.13)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_rt_Ftm1p1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.012
+            token visibility = "invisible"
+            double3 xformOp:translate = (-0.034, -0.09, -0.13)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_rt_Ft1p0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.012
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.028, 0.035, -0.13)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_rt_Ft1p1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.012
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.028, -0.09, -0.13)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Display_rt_Ft" (
+            prepend references = @./Mechanism.usdc@</B03/rt_Ft>
+        )
+        {
+            quatf xformOp:orient = (1, 4.135903e-25, 0, 0)
+            double3 xformOp:translate = (0.092, -0.024999999999999994, -0.14200000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "X_LG_TM1N"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_TM" (
+            prepend references = @./Mechanism.usdc@</B03/rt_TM>
+        )
+        {
+            quatf xformOp:orient = (1, 4.135903e-25, 0, 0)
+            double3 xformOp:translate = (0.092, -0.024999999999999994, -0.14200000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_TL" (
+            prepend references = @./Mechanism.usdc@</B03/rt_TL>
+        )
+        {
+            quatf xformOp:orient = (1, 3.4694478e-18, 0, 0)
+            double3 xformOp:translate = (0.092, -0.02499999999999997, -0.14200000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "rt_Toe" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0025980214, -0.02455276, -0.011982919)
+        float3 physics:diagonalInertia = (0.00005534164, 0.00007844745, 0.00010837519)
+        float physics:mass = 0.11841959
+        quatf physics:principalAxes = (0.9724273, 0.14231934, -0.09971542, 0.15552215)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (1, -3.7252903e-9, 0, 0)
+        double3 xformOp:translate = (-0.095, -0.09300000514195568, 0.02395002363045597)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Sphere "Pad_sample0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.00275
+            token visibility = "invisible"
+            double3 xformOp:translate = (-0.03, -0.003, -0.02175)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.00275
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.03, -0.003, -0.02175)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.00275
+            token visibility = "invisible"
+            double3 xformOp:translate = (-0.03, -0.010599999999999995, -0.02175)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.00275
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.03, -0.010599999999999995, -0.02175)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample4" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.002
+            token visibility = "invisible"
+            double3 xformOp:translate = (-0.03, -0.028, -0.020999999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample5" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.002
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.03, -0.028, -0.020999999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample6" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.002
+            token visibility = "invisible"
+            double3 xformOp:translate = (-0.03, -0.056, -0.020999999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Pad_sample7" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </ASTER/FootSurface>
+            uniform token purpose = "guide"
+            double radius = 0.002
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.03, -0.056, -0.020999999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Display_rt_Toe" (
+            prepend references = @./Mechanism.usdc@</B03/rt_Toe>
+        )
+        {
+            quatf xformOp:orient = (1, 4.135903e-25, 0, 0)
+            double3 xformOp:translate = (0.095, 0.093, -0.0245)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "LY" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.00024339384, -0.008980432, -0.03432761)
+        float3 physics:diagonalInertia = (0.0016431563, 0.004972806, 0.0053815674)
+        float physics:mass = 1.6855325
+        quatf physics:principalAxes = (0.5387648, -0.45476013, 0.46756974, 0.5332019)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.9951042, 0, 0, -0.09883118)
+        double3 xformOp:translate = (0, -0.0003747453019022937, 1.0752563066482543)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_LY" (
+            prepend references = @./Mechanism.usdc@</B03/LY>
+        )
+        {
+            quatf xformOp:orient = (1, 0, 0, 6.938894e-18)
+            double3 xformOp:translate = (1.1102230246251566e-19, -0.004, -1.082)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "CXW_IJ"
+            {
+                token visibility = "invisible"
+            }
+
+            over "CXW_T2P"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "LR" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.022637628, -0.024621494, 0.08723444)
+        float3 physics:diagonalInertia = (0.0013437078, 0.0038568182, 0.0043270723)
+        float physics:mass = 1.2737069
+        quatf physics:principalAxes = (0.7596575, 0.21668309, 0.60247004, 0.11401237)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.9948488, 0.0022390264, 0.022544147, -0.098805815)
+        double3 xformOp:translate = (-7.105427357601002e-18, -0.0003747453019022942, 1.0752563066482543)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_LR" (
+            prepend references = @./Mechanism.usdc@</B03/LR>
+        )
+        {
+            quatf xformOp:orient = (1, -8.6736174e-19, -1.0842022e-19, 0)
+            double3 xformOp:translate = (2.1316282072803006e-17, -0.003999999999999999, -1.0820000000000003)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "CXW_T3P"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "BASE" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0037893865, 0.040626246, 0.17254145)
+        float3 physics:diagonalInertia = (0.024503099, 0.10863632, 0.115708746)
+        float physics:mass = 7.457953
+        quatf physics:principalAxes = (-0.44775954, 0.5238395, 0.5057336, 0.51897705)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.9922692, 0.07163055, 0.015596902, -0.100137725)
+        double3 xformOp:translate = (-0.002633316478211526, -0.038603594401516915, 1.1841444177570641)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_BASE" (
+            prepend references = @./Mechanism.usdc@</B03/BASE>
+        )
+        {
+            quatf xformOp:orient = (1, 6.938894e-18, 0, -6.938894e-18)
+            double3 xformOp:translate = (-1.4210854715202004e-17, 0.03400000000000001, -1.191)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "WXW_AB"
+            {
+                token visibility = "invisible"
+            }
+
+            over "WXW_J1P"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_WXW_J1P"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_Clip" (
+            prepend references = @./Mechanism.usdc@</B03/Clip>
+        )
+        {
+            quatf xformOp:orient = (1, 6.938894e-18, 0, -6.938894e-18)
+            double3 xformOp:translate = (-1.4210854715202004e-17, 0.03400000000000001, -1.191)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_Compute" (
+            prepend references = @./Mechanism.usdc@</B03/Compute>
+        )
+        {
+            quatf xformOp:orient = (1, 6.938894e-18, 0, -6.938894e-18)
+            double3 xformOp:translate = (-1.4210854715202004e-17, 0.03400000000000001, -1.191)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "CPU2"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "SP" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.032930158, 0.008164503, -0.0014876444)
+        float3 physics:diagonalInertia = (0.00042825917, 0.0011277164, 0.0011715944)
+        float physics:mass = 0.65246826
+        quatf physics:principalAxes = (0.84118503, -0.535402, -0.025749156, 0.0713402)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.99463284, 0.020848067, 0.020691961, -0.09921023)
+        double3 xformOp:translate = (0.16000414990591982, -0.03881811972312562, 1.346153703006512)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_SP" (
+            prepend references = @./Mechanism.usdc@</B03/SP>
+        )
+        {
+            quatf xformOp:orient = (1, -1.7347235e-18, 8.6736174e-19, -6.938894e-18)
+            double3 xformOp:translate = (-0.152, -0.021000000000000008, -1.3540000000000003)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "WXW_BC"
+            {
+                token visibility = "invisible"
+            }
+
+            over "WXW_J2P"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "SA" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.000086111686, 0.0071881516, -0.050814833)
+        float3 physics:diagonalInertia = (0.00018863352, 0.00039890016, 0.00039941442)
+        float physics:mass = 0.39243844
+        quatf physics:principalAxes = (-0.43698472, 0.5523773, 0.2944993, 0.64590544)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.994667, 0.0206773, 0.018980218, -0.09924596)
+        double3 xformOp:translate = (0.1584184036237142, -0.04665368273634872, 1.345854769913193)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_SA" (
+            prepend references = @./Mechanism.usdc@</B03/SA>
+        )
+        {
+            quatf xformOp:orient = (1, 1.7347235e-18, -1.3010426e-18, 6.938894e-18)
+            double3 xformOp:translate = (-0.152, -0.012999999999999989, -1.3539999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "WXW_J3P"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "U" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.008660302, -0.008292301, 0.09461402)
+        float3 physics:diagonalInertia = (0.00040207655, 0.0014838914, 0.001544464)
+        float physics:mass = 0.67500734
+        quatf physics:principalAxes = (0.015631318, 0.73740923, 0.0007374583, -0.67526495)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.998484, 0.009172098, 0.017066883, 0.051519576)
+        double3 xformOp:translate = (0.1689092471374341, -0.02933609526447105, 1.1038980726169114)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_U" (
+            prepend references = @./Mechanism.usdc@</B03/U>
+        )
+        {
+            quatf xformOp:orient = (1, 8.6736174e-19, 9.215718e-19, 6.938894e-18)
+            double3 xformOp:translate = (-0.169, -0.022999999999999996, -1.1119999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "WXW_CD"
+            {
+                token visibility = "invisible"
+            }
+
+            over "WXW_J4P"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_Slide" (
+            prepend references = @./Mechanism.usdc@</B03/Slide>
+        )
+        {
+            quatf xformOp:orient = (1, 8.6736174e-19, 9.215718e-19, 6.938894e-18)
+            double3 xformOp:translate = (-0.1654536328891909, -0.023, -1.1495166452733165)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_Link" (
+            prepend references = @./Mechanism.usdc@</B03/Link>
+        )
+        {
+            quatf xformOp:orient = (0.99897885, 0.044980254, -1.0853105e-19, 0.004251886)
+            double3 xformOp:translate = (-0.16569399508302374, 0.08347299589886753, -1.1469738788643746)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_Power" (
+            prepend references = @./Mechanism.usdc@</B03/Power>
+        )
+        {
+            quatf xformOp:orient = (0.9267483, -0.03535488, -9.359195e-18, 0.37401557)
+            double3 xformOp:translate = (-0.07497849682756123, -0.20596962662223492, -1.1031123512208931)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_Pinion" (
+            prepend references = @./Mechanism.usdc@</B03/Pinion>
+        )
+        {
+            quatf xformOp:orient = (0.93413854, 0.033588257, 0, -0.35532665)
+            double3 xformOp:translate = (-0.09776402112575044, 0.15819633304610697, -1.105266217415084)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "E" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.011781396, -0.0057831104, -0.03550178)
+        float3 physics:diagonalInertia = (0.00014541656, 0.0003608963, 0.00036587677)
+        float physics:mass = 0.31347317
+        quatf physics:principalAxes = (-0.2554445, 0.536024, 0.4842381, 0.642604)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.7147041, -0.6987904, -0.023672953, -0.018157888)
+        double3 xformOp:translate = (0.17075550473008924, -0.047237513080358444, 1.1035367236407372)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_E" (
+            prepend references = @./Mechanism.usdc@</B03/E>
+        )
+        {
+            quatf xformOp:orient = (1, 0, 2.1684043e-19, 4.37069e-18)
+            double3 xformOp:translate = (-0.169, -0.004999999999999773, -1.112)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "WXW_DE"
+            {
+                token visibility = "invisible"
+            }
+
+            over "WXW_J5N"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "F" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.012464794, 0.012262659, 0.088538475)
+        float3 physics:diagonalInertia = (0.00024059134, 0.0010505543, 0.0010957093)
+        float physics:mass = 0.4706287
+        quatf physics:principalAxes = (0.060806897, 0.7637332, -0.038206954, -0.64152503)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.7143268, -0.69935745, -0.02002677, -0.015340095)
+        double3 xformOp:translate = (0.214615893548941, -0.27763119656257973, 1.1349535488169584)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_F" (
+            prepend references = @./Mechanism.usdc@</B03/F>
+        )
+        {
+            quatf xformOp:orient = (1, -8.6736174e-19, -2.1684043e-19, 7.45389e-20)
+            double3 xformOp:translate = (-0.213, 0.029, -0.882)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "WXW_EF"
+            {
+                token visibility = "invisible"
+            }
+
+            over "WXW_J6AP"
+            {
+                token visibility = "invisible"
+            }
+
+            over "WXW_J6BP"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_SlideA" (
+            prepend references = @./Mechanism.usdc@</B03/SlideA>
+        )
+        {
+            quatf xformOp:orient = (1, -8.6736174e-19, -2.1684043e-19, 7.45389e-20)
+            double3 xformOp:translate = (-0.21300477937237122, 0.029004416554132377, -0.8819673344611455)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_RodA" (
+            prepend references = @./Mechanism.usdc@</B03/RodA>
+        )
+        {
+            quatf xformOp:orient = (0.9999999, 0.00027393494, -0.000471197, -0.000023587343)
+            double3 xformOp:translate = (-0.21213292187365004, 0.029520710491364753, -0.8821557374735728)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_NutA" (
+            prepend references = @./Mechanism.usdc@</B03/NutA>
+        )
+        {
+            quatf xformOp:orient = (0.99863166, 0.007503996, -0.0069343424, -0.051287502)
+            double3 xformOp:translate = (-0.19478309841482666, 0.06352184460928811, -0.8840021784924346)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_SlideB" (
+            prepend references = @./Mechanism.usdc@</B03/SlideB>
+        )
+        {
+            quatf xformOp:orient = (1, -8.6736174e-19, -2.1684043e-19, 7.45389e-20)
+            double3 xformOp:translate = (-0.21302276906004286, 0.02902104058407872, -0.8818443804839343)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_RodB" (
+            prepend references = @./Mechanism.usdc@</B03/RodB>
+        )
+        {
+            quatf xformOp:orient = (0.99999976, 0.0002707219, -0.0006604544, 0.0000012582597)
+            double3 xformOp:translate = (-0.2118078933225163, 0.02951847505452156, -0.8821310418177397)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_NutB" (
+            prepend references = @./Mechanism.usdc@</B03/NutB>
+        )
+        {
+            quatf xformOp:orient = (0.9690977, 0.03539638, -0.03270932, -0.24192335)
+            double3 xformOp:translate = (-0.10821672226725122, 0.17505319692232296, -0.886416077398349)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "W" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.0010617182, -0.00047476575, 0.013608597)
+        float3 physics:diagonalInertia = (0.00003987215, 0.00004574403, 0.000046059853)
+        float physics:mass = 0.03843352
+        quatf physics:principalAxes = (-0.62246954, 0.27693683, 0.67754924, 0.27706438)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.7142568, -0.6994183, -0.022277722, -0.012449037)
+        double3 xformOp:translate = (0.21461589354894103, -0.2776311965625796, 1.1349535488169584)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_W" (
+            prepend references = @./Mechanism.usdc@</B03/W>
+        )
+        {
+            quatf xformOp:orient = (1, 8.6736174e-19, 0, 2.4530074e-18)
+            double3 xformOp:translate = (-0.21300000000000005, 0.028999999999999772, -0.882)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "WXW_FG"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "H" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0015368708, -0.010010005, -0.054516576)
+        float3 physics:diagonalInertia = (0.000090139954, 0.00022007513, 0.00023808445)
+        float physics:mass = 0.18521968
+        quatf physics:principalAxes = (0.14021868, 0.7182455, -0.057688154, 0.6790686)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.7159028, -0.6977334, -0.022306994, -0.012396513)
+        double3 xformOp:translate = (0.214615893548941, -0.27763119656257995, 1.1349535488169586)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_H" (
+            prepend references = @./Mechanism.usdc@</B03/H>
+        )
+        {
+            quatf xformOp:orient = (1, 0, -4.3368087e-19, 1.7889336e-18)
+            double3 xformOp:translate = (-0.213, 0.029000000000000227, -0.8819999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "WXW_M1P"
+            {
+                token visibility = "invisible"
+            }
+
+            over "WXW_M2P"
+            {
+                token visibility = "invisible"
+            }
+
+            over "WXW_M3P"
+            {
+                token visibility = "invisible"
+            }
+
+            over "WXW_M4P"
+            {
+                token visibility = "invisible"
+            }
+
+            over "WXW_M0P"
+            {
+                token visibility = "invisible"
+            }
+
+            over "K0T"
+            {
+                token visibility = "invisible"
+            }
+
+            over "K1T"
+            {
+                token visibility = "invisible"
+            }
+
+            over "K2T"
+            {
+                token visibility = "invisible"
+            }
+
+            over "K3T"
+            {
+                token visibility = "invisible"
+            }
+
+            over "K4T"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D00" (
+            prepend references = @./Mechanism.usdc@</B03/D00>
+        )
+        {
+            quatf xformOp:orient = (0.8682421, 7.1926994e-17, 0.49166712, -0.066476)
+            double3 xformOp:translate = (-0.8144201962576144, 0.10620858577614263, -0.3109529839286445)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K0R0"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D01" (
+            prepend references = @./Mechanism.usdc@</B03/D01>
+        )
+        {
+            quatf xformOp:orient = (0.8993018, 8.101661e-17, 0.43338516, -0.05859597)
+            double3 xformOp:translate = (-0.7776324877754978, 0.09250384927126232, -0.4123154011842437)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K0R1"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D10" (
+            prepend references = @./Mechanism.usdc@</B03/D10>
+        )
+        {
+            quatf xformOp:orient = (1, 9.540979e-18, 0, 4.702727e-18)
+            double3 xformOp:translate = (-0.21300000000000005, 0.029000000000000227, -0.8819999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K1R0"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D11" (
+            prepend references = @./Mechanism.usdc@</B03/D11>
+        )
+        {
+            quatf xformOp:orient = (0.9936266, 1.7458505e-17, 0.11211473, -0.011684822)
+            double3 xformOp:translate = (-0.37891621484061017, 0.03598431946679534, -0.8149861380199617)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K1R1"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D12" (
+            prepend references = @./Mechanism.usdc@</B03/D12>
+        )
+        {
+            quatf xformOp:orient = (0.9756415, 2.9337555e-17, 0.21818927, -0.022740126)
+            double3 xformOp:translate = (-0.5163754281268496, 0.04600282661208303, -0.7188595421114895)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K1R2"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D20" (
+            prepend references = @./Mechanism.usdc@</B03/D20>
+        )
+        {
+            quatf xformOp:orient = (1, -1.6479873e-17, -8.6736174e-19, -2.9002408e-18)
+            double3 xformOp:translate = (-0.21299999999999994, 0.029000000000000227, -0.8819999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K2R0"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D21" (
+            prepend references = @./Mechanism.usdc@</B03/D21>
+        )
+        {
+            quatf xformOp:orient = (0.9735202, -1.5146218e-17, 0.22611943, -0.033592068)
+            double3 xformOp:translate = (-0.5263802147098389, 0.05458189725670741, -0.7097997030628811)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K2R1"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D22" (
+            prepend references = @./Mechanism.usdc@</B03/D22>
+        )
+        {
+            quatf xformOp:orient = (0.9306556, -3.355164e-17, 0.36192438, -0.05376711)
+            double3 xformOp:translate = (-0.6647114211099109, 0.07961676918328295, -0.5412816163752819)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K2R2"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D30" (
+            prepend references = @./Mechanism.usdc@</B03/D30>
+        )
+        {
+            quatf xformOp:orient = (1, 1.0408341e-17, 0, -1.9922215e-18)
+            double3 xformOp:translate = (-0.213, 0.029000000000000227, -0.8819999999999995)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K3R0"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D31" (
+            prepend references = @./Mechanism.usdc@</B03/D31>
+        )
+        {
+            quatf xformOp:orient = (0.9800888, 1.0177303e-17, 0.19510728, -0.036865905)
+            double3 xformOp:translate = (-0.4884345556790845, 0.05545959324318892, -0.7419665596418472)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K3R1"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D32" (
+            prepend references = @./Mechanism.usdc@</B03/D32>
+        )
+        {
+            quatf xformOp:orient = (0.93648493, 7.409509e-18, 0.34461004, -0.065114744)
+            double3 xformOp:translate = (-0.6491310836208786, 0.08887273218524853, -0.5651325185355638)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K3R2"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D40" (
+            prepend references = @./Mechanism.usdc@</B03/D40>
+        )
+        {
+            quatf xformOp:orient = (1, 1.6479873e-17, 4.3368087e-19, -3.550762e-18)
+            double3 xformOp:translate = (-0.21299999999999994, 0.029000000000000456, -0.8819999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K4R0"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D41" (
+            prepend references = @./Mechanism.usdc@</B03/D41>
+        )
+        {
+            quatf xformOp:orient = (0.9929086, 3.668937e-17, 0.115323864, -0.028860388)
+            double3 xformOp:translate = (-0.3825936200902429, 0.04636996079727487, -0.812590986805712)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K4R1"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_D42" (
+            prepend references = @./Mechanism.usdc@</B03/D42>
+        )
+        {
+            quatf xformOp:orient = (0.96858513, 5.462511e-17, 0.2412427, -0.060372222)
+            double3 xformOp:translate = (-0.5418808618762007, 0.07607846895698367, -0.6938780974154635)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "K4R2"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "rt_SP" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.032930158, 0.008164503, -0.0014876444)
+        float3 physics:diagonalInertia = (0.00042825917, 0.0011277164, 0.0011715944)
+        float physics:mass = 0.65246826
+        quatf physics:principalAxes = (0.84118503, -0.535402, 0.025749156, -0.0713402)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.9948488, 0.0022388634, 0.022544162, -0.09880581)
+        double3 xformOp:translate = (-0.13775118724904994, 0.02091567191958173, 1.3599244448788996)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_rt_SP" (
+            prepend references = @./Mechanism.usdc@</B03/rt_SP>
+        )
+        {
+            quatf xformOp:orient = (1, 4.3368087e-19, 3.7947076e-19, 0)
+            double3 xformOp:translate = (0.15200000000000002, -0.020999999999999998, -1.3540000000000003)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_WXW_BC"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_WXW_J2P"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "rt_SA" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.000086111686, 0.0071881516, -0.050814833)
+        float3 physics:diagonalInertia = (0.00018863352, 0.00039890016, 0.00039941442)
+        float physics:mass = 0.39243844
+        quatf physics:principalAxes = (0.43698502, -0.55237705, 0.29449967, 0.64590526)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.9923055, 0.007406892, 0.074579634, -0.098553225)
+        double3 xformOp:translate = (-0.13932474427996416, 0.01307195352391935, 1.3599244474988117)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_rt_SA" (
+            prepend references = @./Mechanism.usdc@</B03/rt_SA>
+        )
+        {
+            quatf xformOp:orient = (1, -8.6736174e-19, 4.3368087e-18, 0)
+            double3 xformOp:translate = (0.15200000000000005, -0.013000000000000001, -1.3540000000000003)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_WXW_J3P"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "rt_U" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0088141, -0.008166435, 0.096241534)
+        float3 physics:diagonalInertia = (0.00040398358, 0.0013631373, 0.0014256232)
+        float physics:mass = 0.67500734
+        quatf physics:principalAxes = (0.018594233, 0.7371982, 0.0022181245, 0.67541707)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.99640197, 0.017626816, 0.073424146, -0.038487922)
+        double3 xformOp:translate = (-0.1893039443586738, 0.03329762882761981, 1.1231840799693138)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_rt_U" (
+            prepend references = @./Mechanism.usdc@</B03/rt_U>
+        )
+        {
+            quatf xformOp:orient = (1, 1.7347235e-18, 1.1492543e-17, 0)
+            double3 xformOp:translate = (0.169, -0.022999999999999993, -1.112)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_WXW_CD"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_WXW_J4P"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_Slide" (
+            prepend references = @./Mechanism.usdc@</B03/rt_Slide>
+        )
+        {
+            quatf xformOp:orient = (1, 1.7347235e-18, 1.1492543e-17, 0)
+            double3 xformOp:translate = (0.16709921948072284, -0.023000000000000007, -1.1321081575189442)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_Link" (
+            prepend references = @./Mechanism.usdc@</B03/rt_Link>
+        )
+        {
+            quatf xformOp:orient = (0.9964254, 0.08410281, 7.94307e-18, -0.007950056)
+            double3 xformOp:translate = (0.16828593547147122, 0.1757378060099118, -1.1195540136658215)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_Power" (
+            prepend references = @./Mechanism.usdc@</B03/rt_Power>
+        )
+        {
+            quatf xformOp:orient = (-0.109117985, 0.093546376, 7.011694e-18, 0.9896173)
+            double3 xformOp:translate = (-0.3733040026596985, -0.032795964328681274, -1.0607371787887352)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_Pinion" (
+            prepend references = @./Mechanism.usdc@</B03/rt_Pinion>
+        )
+        {
+            quatf xformOp:orient = (0.39024487, 0.08664657, 0, 0.91662496)
+            double3 xformOp:translate = (-0.2937983449440511, 0.16795225227924748, -1.0682526761790778)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "rt_E" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.011781396, -0.0057831104, -0.03550178)
+        float3 physics:diagonalInertia = (0.00014541656, 0.0003608963, 0.00036587677)
+        float physics:mass = 0.31347317
+        quatf physics:principalAxes = (0.64260393, -0.48423812, -0.536024, -0.25544453)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.9119939, -0.4003333, 0.08203734, 0.035639558)
+        double3 xformOp:translate = (-0.19073111670855583, 0.015362141724643948, 1.122653531703157)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_rt_E" (
+            prepend references = @./Mechanism.usdc@</B03/rt_E>
+        )
+        {
+            quatf xformOp:orient = (1, -2.7755576e-17, -2.3310347e-18, -1.3959103e-18)
+            double3 xformOp:translate = (0.169, -0.005000000000000227, -1.112)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_WXW_DE"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_WXW_J5N"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "rt_F" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.012463358, 0.012260353, 0.08852403)
+        float3 physics:diagonalInertia = (0.00024058421, 0.0010513182, 0.0010964827)
+        float physics:mass = 0.4706287
+        quatf physics:principalAxes = (0.060836103, 0.76372176, 0.038151253, 0.6415392)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.91163254, -0.3909407, 0.10458297, 0.07179063)
+        double3 xformOp:translate = (-0.25743653946871004, -0.17691513739819492, 1.001939677868947)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_rt_F" (
+            prepend references = @./Mechanism.usdc@</B03/rt_F>
+        )
+        {
+            quatf xformOp:orient = (1, -1.3877788e-17, -1.0408341e-17, -1.2143064e-17)
+            double3 xformOp:translate = (0.21300000000000005, 0.029000000000000116, -0.8819999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_WXW_EF"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_WXW_J6AP"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_WXW_J6BP"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_SlideA" (
+            prepend references = @./Mechanism.usdc@</B03/rt_SlideA>
+        )
+        {
+            quatf xformOp:orient = (1, -1.3877788e-17, -1.0408341e-17, -1.2143064e-17)
+            double3 xformOp:translate = (0.21300000000000005, 0.029000000000000116, -0.8819999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_RodA" (
+            prepend references = @./Mechanism.usdc@</B03/rt_RodA>
+        )
+        {
+            quatf xformOp:orient = (1, 1.3877788e-17, -1.0408341e-17, -5.2041704e-18)
+            double3 xformOp:translate = (0.213, 0.029000000000000227, -0.882)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_NutA" (
+            prepend references = @./Mechanism.usdc@</B03/rt_NutA>
+        )
+        {
+            quatf xformOp:orient = (1, -1.3877788e-17, -6.938894e-18, -8.673617e-18)
+            double3 xformOp:translate = (0.213, 0.029000000000000116, -0.8819999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_SlideB" (
+            prepend references = @./Mechanism.usdc@</B03/rt_SlideB>
+        )
+        {
+            quatf xformOp:orient = (1, -1.3877788e-17, -1.0408341e-17, -1.2143064e-17)
+            double3 xformOp:translate = (0.21300000000000005, 0.029000000000000116, -0.8819999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_RodB" (
+            prepend references = @./Mechanism.usdc@</B03/rt_RodB>
+        )
+        {
+            quatf xformOp:orient = (1, 2.7755576e-17, -1.5612511e-17, -2.4286129e-17)
+            double3 xformOp:translate = (0.21300000000000005, 0.0290000000000002, -0.882)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "Display_rt_NutB" (
+            prepend references = @./Mechanism.usdc@</B03/rt_NutB>
+        )
+        {
+            quatf xformOp:orient = (1, -1.3877788e-17, -6.938894e-18, -8.673617e-18)
+            double3 xformOp:translate = (0.213, 0.029000000000000116, -0.8819999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Xform "rt_W" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0010617182, -0.00047476575, 0.013608597)
+        float3 physics:diagonalInertia = (0.00003987215, 0.00004574403, 0.000046059853)
+        float physics:mass = 0.03843352
+        quatf physics:principalAxes = (0.62246954, -0.27693683, 0.67754924, 0.27706438)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.91163254, -0.3909407, 0.10458297, 0.07179063)
+        double3 xformOp:translate = (-0.2574365394687101, -0.17691513739819492, 1.001939677868947)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_rt_W" (
+            prepend references = @./Mechanism.usdc@</B03/rt_W>
+        )
+        {
+            quatf xformOp:orient = (1, -1.3877788e-17, -1.0408341e-17, -1.2143064e-17)
+            double3 xformOp:translate = (0.21300000000000008, 0.029000000000000144, -0.8819999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_WXW_FG"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Xform "rt_H" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.0022947262, -0.010048371, -0.054781295)
+        float3 physics:diagonalInertia = (0.000086780376, 0.00022107616, 0.00024075214)
+        float physics:mass = 0.18521968
+        quatf physics:principalAxes = (-0.015244698, 0.6967884, 0.09607723, 0.7106495)
+        bool physics:rigidBodyEnabled = 1
+        quatf xformOp:orient = (0.91163254, -0.3909407, 0.10458297, 0.07179063)
+        double3 xformOp:translate = (-0.2574365394687101, -0.17691513739819492, 1.001939677868947)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Display_rt_H" (
+            prepend references = @./Mechanism.usdc@</B03/rt_H>
+        )
+        {
+            quatf xformOp:orient = (1, -1.3877788e-17, -1.0408341e-17, -1.2143064e-17)
+            double3 xformOp:translate = (0.21300000000000008, 0.029000000000000144, -0.8819999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K0T"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_K1T"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_K2T"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_K3T"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_K4T"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_WXW_M0P"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_WXW_M1P"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_WXW_M2P"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_WXW_M3P"
+            {
+                token visibility = "invisible"
+            }
+
+            over "R_WXW_M4P"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D00" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D00>
+        )
+        {
+            quatf xformOp:orient = (1, 0, -1.3877788e-17, 8.673617e-18)
+            double3 xformOp:translate = (0.2130000000000001, 0.028999999999999974, -0.8820000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K0R0"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D01" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D01>
+        )
+        {
+            quatf xformOp:orient = (1, -2.7755576e-17, 3.469447e-18, 1.5612511e-17)
+            double3 xformOp:translate = (0.213, 0.02899999999999983, -0.8820000000000003)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K0R1"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D10" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D10>
+        )
+        {
+            quatf xformOp:orient = (1, 0, -8.673617e-18, -1.9081958e-17)
+            double3 xformOp:translate = (0.21300000000000005, 0.028999999999999915, -0.8820000000000001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K1R0"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D11" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D11>
+        )
+        {
+            quatf xformOp:orient = (1, 0, -1.2143064e-17, -8.673617e-18)
+            double3 xformOp:translate = (0.21300000000000005, 0.028999999999999915, -0.8820000000000001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K1R1"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D12" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D12>
+        )
+        {
+            quatf xformOp:orient = (1, 0, -2.0816682e-17, -6.938894e-18)
+            double3 xformOp:translate = (0.21300000000000013, 0.028999999999999974, -0.8820000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K1R2"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D20" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D20>
+        )
+        {
+            quatf xformOp:orient = (1, -1.3877788e-17, -8.673617e-18, -1.9081958e-17)
+            double3 xformOp:translate = (0.21300000000000008, 0.02900000000000003, -0.8819999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K2R0"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D21" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D21>
+        )
+        {
+            quatf xformOp:orient = (1, -2.7755576e-17, -8.673617e-18, -1.2143064e-17)
+            double3 xformOp:translate = (0.21300000000000002, 0.02899999999999986, -0.8820000000000001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K2R1"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D22" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D22>
+        )
+        {
+            quatf xformOp:orient = (1, -5.551115e-17, 0, -1.2143064e-17)
+            double3 xformOp:translate = (0.213, 0.02899999999999983, -0.882)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K2R2"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D30" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D30>
+        )
+        {
+            quatf xformOp:orient = (1, -1.3877788e-17, -1.0408341e-17, -5.2041704e-18)
+            double3 xformOp:translate = (0.2130000000000001, 0.02900000000000003, -0.8819999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K3R0"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D31" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D31>
+        )
+        {
+            quatf xformOp:orient = (1, -1.3877788e-17, 0, 1.9081958e-17)
+            double3 xformOp:translate = (0.21300000000000008, 0.028999999999999915, -0.8819999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K3R1"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D32" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D32>
+        )
+        {
+            quatf xformOp:orient = (1, -1.3877788e-17, -1.0408341e-17, 3.469447e-17)
+            double3 xformOp:translate = (0.21300000000000008, 0.02899999999999986, -0.8819999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K3R2"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D40" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D40>
+        )
+        {
+            quatf xformOp:orient = (1, 1.3877788e-17, -1.7347235e-17, -1.2143064e-17)
+            double3 xformOp:translate = (0.21300000000000008, 0.029000000000000144, -0.8819999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K4R0"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D41" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D41>
+        )
+        {
+            quatf xformOp:orient = (1, 4.1633363e-17, -1.7347235e-17, -5.2041704e-18)
+            double3 xformOp:translate = (0.21300000000000005, 0.029000000000000227, -0.882)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K4R1"
+            {
+                token visibility = "invisible"
+            }
+        }
+
+        def Xform "Display_rt_D42" (
+            prepend references = @./Mechanism.usdc@</B03/rt_D42>
+        )
+        {
+            quatf xformOp:orient = (1, 4.1633363e-17, -1.7347235e-17, -5.2041704e-18)
+            double3 xformOp:translate = (0.21300000000000005, 0.0290000000000002, -0.882)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            over "R_K4R2"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+}

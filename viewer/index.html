@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>ASTER · R2 / H01　整機檢視</title>
+<style>
+:root{--ink:#143944;--teal:#007c75;--paper:#fafaf7;--line:#d6dedb;--lite:#57747a;--sand:#ad5b25}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:transparent;padding:7px 13px;border-radius:6px;font-size:14px;white-space:nowrap}
+button:hover{background:#e3eeea}button[aria-pressed=true],button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}button:focus-visible,input:focus-visible{outline:3px solid #d48336;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:68px;background:var(--ink);color:#fff;gap:18px}header b{font-size:23px;letter-spacing:4px}header span{color:#8ed5cb;font:13px ui-monospace,monospace;letter-spacing:1px}header .name{display:flex;align-items:center;gap:13px}
+nav,.row{display:flex;gap:6px;flex-wrap:wrap}nav button{border:0;background:#ffffff0e;color:#d6eeea}nav button:hover{background:#ffffff30}nav button[aria-pressed=true]{color:var(--ink);background:white}
+main{display:grid;grid-template-columns:minmax(0,1fr) 366px;height:calc(100dvh - 68px);min-height:570px}
+#stage{min-width:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#ffffff 0%,#e9efeb 72%,#dce5e0)}#stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.43;background:radial-gradient(circle at 1px 1px,#839d9c70 .72px,transparent 1px) 0 0 / 24px 24px}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#views{position:absolute;top:20px;left:22px;display:flex;gap:4px;z-index:1}#views button{background:#ffffffbf;border-color:#d4ddda}#views button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}
+.legend{position:absolute;pointer-events:none;bottom:20px;left:24px;font-size:13px;color:var(--lite);background:#f7f9f5dc;padding:7px 11px;border-radius:4px}
+#status{position:absolute;top:47%;left:8%;width:84%;padding:18px;background:var(--paper);text-align:center;border:1px solid var(--line);border-radius:8px}
+#reset{position:absolute;right:22px;bottom:20px;background:#ffffffbc}
+aside{border-left:1px solid var(--line);overflow:auto;padding:22px 24px 30px}
+h1{font-size:25px;line-height:1.29;margin:6px 0 10px;letter-spacing:.3px;overflow-wrap:anywhere}h2{font-size:14px;margin:0 0 8px;font-weight:650}
+small,.mono{font:12px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--teal);letter-spacing:.8px}small{display:block}
+input{width:100%;padding:10px 12px;border:1px solid #aebfba;border-radius:6px;background:#fff;min-width:0}input::placeholder{color:#6d8488}
+#options{max-height:220px;overflow:auto;margin-top:4px}#options button{display:block;white-space:normal;text-align:left;overflow-wrap:anywhere;width:100%;border:none;border-bottom:1px solid var(--line);border-radius:0}
+p{font-size:14px;line-height:1.65;margin:6px 0;color:#476168}section.block{padding:18px 0;border-bottom:1px solid var(--line)}
+.metric{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:5px 0;font-size:14px} .metric span{color:#547077}.metric strong{text-align:right;overflow-wrap:anywhere;max-width:67%}
+#total{margin:12px 0 3px;color:var(--teal);font-size:14px;font-weight:600}
+#layers{gap:6px}#layers button{padding:6px 10px;flex:1}#layers button[aria-pressed=true]{background:#e1efeb;color:#00665f;border-color:#aacfc7}
+.links{display:flex;gap:8px;margin:13px 0 0;flex-wrap:wrap}#pick{padding-top:14px}
+#pick .mono{overflow-wrap:anywhere;color:var(--sand);font-size:14px}
+#note{border-left:3px solid #d38b50;padding:0 0 0 12px;margin:19px 0 12px;font-size:13px}
+#about{border:none;text-decoration:underline;padding:0;color:var(--lite);font-size:12px}dialog{color:var(--ink);width:min(620px,90vw);max-height:84dvh;border:0;border-radius:10px}dialog::backdrop{background:#123c4480}
+pre{font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:990px){header{padding:0 13px;gap:10px}header span{display:none}header b{font-size:19px}nav{gap:3px}nav button{padding:6px 10px}main{grid-template-columns:minmax(0,1fr) 324px}aside{padding:16px 17px}.legend{font-size:11px;bottom:12px;left:14px}#views{top:13px;left:14px}#views button{padding:6px 10px}#reset{right:10px;bottom:13px}}
+@media (max-width:740px){header{height:auto;display:block;padding:12px 13px 10px}header .name{justify-content:space-between}header span{display:inline}nav{margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}nav button{padding:6px 3px;font-size:13px;min-height:34px}main{display:block;min-height:0;height:auto}#stage{height:60dvh;min-height:360px;max-height:720px}aside{overflow:visible;border:0;border-top:1px solid var(--line);padding:18px}#views{top:9px;left:10px}#views button{padding:6px 10px;font-size:13px}#reset{font-size:13px}.legend{left:8px;bottom:14px;font-size:11px}h1{font-size:22px}.metric{padding:4px 0}section.block{padding:15px 0}}
+#stage.night{background:radial-gradient(ellipse at 65% 50%,#224657,#142c39 71%,#102630)}
+#stage.night:before{opacity:.2}#theme{position:absolute;top:20px;right:22px;font-size:13px;background:#ffffffdc}#theme[aria-pressed=true]{color:var(--ink)}
+@media(min-width:741px) and (max-width:1230px){header{height:94px}main{height:calc(100dvh - 94px)}nav{display:grid;grid-template-columns:repeat(6,1fr)}nav button{padding:6px 8px}header span{display:none}}
+@media(max-width:990px){#theme{top:14px;right:12px}}
+@media(max-width:740px){#theme{top:9px;right:10px;padding:6px 9px}#stage{height:57dvh}nav button{font-size:12px}}
+@media(max-width:375px){#views button{padding:6px 6px}#theme{padding:6px;font-size:12px}}
+</style></head>
+<body>
+<header><div class="name"><b>ASTER</b><span>R2 / H01</span></div>
+<nav aria-label="機構分區" id="zones"></nav></header>
+<main>
+<section id="stage" aria-label="機械骨架三維視窗">
+<canvas id="model" aria-label="拖曳旋轉、捲動縮放、點零件查明細"></canvas>
+<div id="views" aria-label="鏡頭方向"></div>
+<button id="theme" aria-pressed="false">深色背景</button><div id="status" role="status">正在讀取 3D 模型與零件清單…</div>
+<div class="legend">拖曳旋轉　滾輪或雙指縮放　點選查件</div>
+<button id="reset">重設</button>
+</section>
+<aside>
+<label for="search"><h2>搜尋零件</h2></label>
+<input type="search" id="search" placeholder="料號、實例或名稱，例如 M13F" autocomplete="off">
+<div id="options"></div>
+<section class="block" id="pick">
+<small id="code">MECHANICAL ASSEMBLY</small>
+<h1 id="title">整機總成</h1>
+<p id="intro"></p>
+<div id="metrics"></div>
+<div class="links" id="actions" hidden></div>
+</section>
+<section class="block">
+<h2>顯示圖層</h2><div class="row" id="layers"></div>
+<div id="total" aria-live="polite"></div>
+</section>
+<p id="note">中立姿勢的數位試裝。質量採設計估值，包含部分外購件的指定重量。頭頸固定，右側為鏡像配置。未放行加工、通電或承載。</p>
+<button id="about">檢視版本與授權</button>　<a href="https://github.com/bally65/aster-humanoid" target="_blank" rel="noopener noreferrer" style="color:#42676e;font-size:13px">GitHub 原始碼 ↗</a>
+</aside>
+</main>
+<dialog id="license"><form method="dialog"><button>關閉</button></form><h2>ASTER · R2 / H01 · v0.1.0</h2><p>程式與製作 Skill 適用 MIT。機構與模型資料適用 CERN-OHL-P-2.0。</p><p><a href="https://github.com/bally65/aster-humanoid/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">下載工程包與查閱版本紀錄</a></p><pre><!--LICENCE--></pre></dialog>
+<script type="application/octet-stream" id="binary"><!--GLB--></script>
+<script>/*SCRIPT*/</script>
+</body></html>

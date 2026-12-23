@@ -1,0 +1,8 @@
+*.csv text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.usda text eol=lf
+*.xml binary
+*.npz binary
+*.jpg binary
+LICENSES/* -text

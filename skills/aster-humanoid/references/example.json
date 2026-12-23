@@ -1,0 +1,16 @@
+{
+  "note": "Illustrative inputs in mm, deg, kg and TWD. Each cost row is a separate scenario.",
+  "payload_kg": 3,
+  "hole_error_mm": 0.1,
+  "axis_error_deg": 0.1,
+  "tip_target_mm": 0.1,
+  "reserve_fraction": 0.1,
+  "poses": [
+    {"id": "near", "radius_to_axis_mm": 340, "gravity_arm_mm": 200},
+    {"id": "reach", "radius_to_axis_mm": 570, "gravity_arm_mm": 550}
+  ],
+  "costs": [
+    {"id": "arm_example", "subtotal_twd": 89000, "cap_twd": 100000, "unpriced": ["fixture"]},
+    {"id": "whole_example", "subtotal_twd": 300000, "cap_twd": 300000, "unpriced": []}
+  ]
+}

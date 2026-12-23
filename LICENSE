@@ -1,0 +1,48 @@
+ASTER Humanoid
+Copyright (c) 2026 ASTER Humanoid contributors
+Source and notices: https://github.com/bally65/aster-humanoid
+
+ASTER is licensed by component. The licence follows the component when
+files are bundled together. The original software, hardware, documentation
+and notices have the following terms.
+
+1. Software, Skill and guides — MIT
+
+The original software, build and analysis tools in tools/, tests/, viewer/,
+sim/*.py, the software dependency lists outside hardware/, the complete
+skills/ tree, the Markdown guides and other original project files not
+specified below are licensed under the MIT License.
+
+The complete MIT grant, conditions and disclaimer appear in LICENSES/MIT.txt.
+
+2. Hardware design and engineering data — CERN-OHL-P-2.0
+
+The complete hardware/ tree, including geometry-defining Python files,
+structural examples, design parameters, engineering tables and USD
+definitions, together with sim/inputs/, sim/reference/, checks/, mechanical
+drawings and renders such as docs/assembly.jpg, is Covered Source under
+the CERN Open Hardware Licence Version 2 - Permissive.
+
+The project's exported design data in CAD/, R2-USD/ and comparison-only/,
+including STEP, GLB, USD, related tables and embedded copies of the
+mechanical data in the 3D viewer, is covered by the same hardware licence.
+
+You may redistribute and modify this Covered Source and make products
+under CERN-OHL-P-2.0. The complete terms appear in
+LICENSES/CERN-OHL-P-2.0.txt. Retain applicable notices and include a
+dated description when conveying modified Covered Source. Make the
+applicable notices accessible to recipients of products.
+
+This experimental hardware is provided without warranty as set out in the
+licence. The design has not been qualified for manufacture or operation.
+The scope of the patent licence is set out in section 6. This release
+does not establish freedom to operate under third-party patents.
+
+3. Third-party materials
+
+Third-party components retain their own terms. The standalone HTML viewer
+includes Three.js under its own MIT notice in LICENSES/Three.js.txt. It
+embeds the relevant licence texts. External packages are installed
+separately. Their authors' rights and licence conditions are unaffected.
+
+For a detailed map and examples, see docs/scope.md in the source tree.

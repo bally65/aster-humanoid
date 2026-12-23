@@ -1,0 +1,27 @@
+{
+  "model": "full",
+  "solids": 1466,
+  "zones": {
+    "Body": 209,
+    "LeftArm": 351,
+    "RightArm": 350,
+    "Battery": 19,
+    "Computer": 29,
+    "Thigh": 73,
+    "Shin": 110,
+    "LegCable": 17,
+    "RightLeg": 247,
+    "Foot": 47,
+    "Head": 14
+  },
+  "fastener_seats": 641,
+  "routes": 102,
+  "modelled_g": 30441.3654,
+  "modelled_com_mm": [
+    0.030356,
+    2.969654,
+    877.630428
+  ],
+  "external_seats": [],
+  "basis": "Nominal CAD and assigned purchased mass only. No simulation reserves."
+}

@@ -1,0 +1,58 @@
+{
+  "basis": "Historical B03 planning costs; estimates, not quotes. TWD. Includes a fixture.",
+  "factor": 1.1,
+  "baseline_rows": 350,
+  "legacy_B03": {
+    "arm_and_fixture": {
+      "subtotal_twd": 89577.84,
+      "with_reserve_twd": 98536,
+      "cap_twd": 100000,
+      "balance_before_unpriced_twd": 1464,
+      "unpriced_ids": [],
+      "status": "within_estimate"
+    },
+    "whole_including_arm_and_fixture": {
+      "subtotal_twd": 464073.0,
+      "with_reserve_twd": 510481,
+      "cap_twd": 300000,
+      "balance_before_unpriced_twd": -210481,
+      "unpriced_ids": [],
+      "status": "over"
+    }
+  },
+  "R2_H01_known_lines_only": {
+    "arm_and_fixture": {
+      "subtotal_twd": 88127.84,
+      "with_reserve_twd": 96941,
+      "cap_twd": 100000,
+      "balance_before_unpriced_twd": 3059,
+      "unpriced_ids": [
+        "R01",
+        "R10"
+      ],
+      "status": "incomplete"
+    },
+    "whole_including_arm_and_fixture": {
+      "subtotal_twd": 452443.0,
+      "with_reserve_twd": 497688,
+      "cap_twd": 300000,
+      "balance_before_unpriced_twd": -197688,
+      "unpriced_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "status": "over"
+    }
+  }
+}

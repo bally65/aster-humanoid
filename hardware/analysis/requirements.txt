@@ -1,0 +1,3 @@
+-r ../../requirements.txt
+gmsh==5.0.0
+cvxopt==1.3.3

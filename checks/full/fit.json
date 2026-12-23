@@ -1,0 +1,102 @@
+{
+  "sha256": "a42ef18d204e38bb5ff89fb9b0768a9476719741d1820bcde2ca13bd79b81747",
+  "bodies": 1466,
+  "bbox_candidates": 4266,
+  "bbox_min_overlap_mm": 1e-05,
+  "volume_threshold_mm3": 1e-05,
+  "interferences": [],
+  "boolean_errors": [],
+  "head_contact_pairs": [
+    [
+      "C04",
+      "H02_Cervical"
+    ],
+    [
+      "C04",
+      "H05_M3x12_1"
+    ],
+    [
+      "C04",
+      "H05_M3x12_2"
+    ],
+    [
+      "C04",
+      "H05_M3x12_3"
+    ],
+    [
+      "C04",
+      "H05_M3x12_4"
+    ],
+    [
+      "H01_Cranium",
+      "H02_Cervical"
+    ],
+    [
+      "H01_Cranium",
+      "H03_Optic_R"
+    ],
+    [
+      "H01_Cranium",
+      "H04_Port_R"
+    ],
+    [
+      "H01_Cranium",
+      "H03_Optic_L"
+    ],
+    [
+      "H01_Cranium",
+      "H04_Port_L"
+    ],
+    [
+      "H01_Cranium",
+      "H06_M3x10_1"
+    ],
+    [
+      "H01_Cranium",
+      "H06_M3x10_2"
+    ],
+    [
+      "H01_Cranium",
+      "H06_M3x10_3"
+    ],
+    [
+      "H01_Cranium",
+      "H06_M3x10_4"
+    ],
+    [
+      "H02_Cervical",
+      "H05_M3x12_1"
+    ],
+    [
+      "H02_Cervical",
+      "H05_M3x12_2"
+    ],
+    [
+      "H02_Cervical",
+      "H05_M3x12_3"
+    ],
+    [
+      "H02_Cervical",
+      "H05_M3x12_4"
+    ],
+    [
+      "H02_Cervical",
+      "H06_M3x10_1"
+    ],
+    [
+      "H02_Cervical",
+      "H06_M3x10_2"
+    ],
+    [
+      "H02_Cervical",
+      "H06_M3x10_3"
+    ],
+    [
+      "H02_Cervical",
+      "H06_M3x10_4"
+    ]
+  ],
+  "head_unreachable": [],
+  "head_gauge_obstructions": [],
+  "scope": "Neutral nominal solids. Contact is not fastening, preload, swept clearance or safety."
+}

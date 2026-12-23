@@ -1,0 +1,44 @@
+{
+  "forward_flatp_robust_r2": {
+    "samples": 3001,
+    "midpoints": 3000,
+    "legs": 2,
+    "maxima": {
+      "front_pin_mm": 4.6118282648152006e-07,
+      "rear_pin_mm": 1.833715743043392e-07,
+      "ankle_upper_mm": 1.770663373346382e-13,
+      "ankle_lower_mm": 1.2730419646209808e-13,
+      "rod_length_mm": 2.2737367544323206e-13,
+      "coupler_length_mm": 2.3653313974136836e-08
+    },
+    "within_numeric_tolerance": true
+  },
+  "forward_rise10p_robust_r2_s2": {
+    "samples": 3001,
+    "midpoints": 3000,
+    "legs": 2,
+    "maxima": {
+      "front_pin_mm": 4.6118283230963655e-07,
+      "rear_pin_mm": 1.8337158297290204e-07,
+      "ankle_upper_mm": 1.8198773652309366e-13,
+      "ankle_lower_mm": 1.302446348448666e-13,
+      "rod_length_mm": 2.2737367544323206e-13,
+      "coupler_length_mm": 2.3939662696648156e-08
+    },
+    "within_numeric_tolerance": true
+  },
+  "forward_rise5p_robust_r2_s2": {
+    "samples": 3001,
+    "midpoints": 3000,
+    "legs": 2,
+    "maxima": {
+      "front_pin_mm": 4.6118283281391084e-07,
+      "rear_pin_mm": 1.8337157928254755e-07,
+      "ankle_upper_mm": 1.8691461090676719e-13,
+      "ankle_lower_mm": 1.449228509952941e-13,
+      "rod_length_mm": 1.9895196601282805e-13,
+      "coupler_length_mm": 2.393962006408401e-08
+    },
+    "within_numeric_tolerance": true
+  }
+}

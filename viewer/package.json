@@ -1,0 +1,8 @@
+{
+  "name": "aster-assembly-inspector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.28.2", "gltf-validator": "2.0.0-dev.3.10" }
+}

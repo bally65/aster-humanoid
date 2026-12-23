@@ -1,0 +1,4 @@
+interface:
+  display_name: "ASTER 人形機器人製作"
+  short_description: "從馬達排位、骨架與走線，建立可重建的整機模型並檢查負載、預算和驗證範圍"
+  default_prompt: "請使用 $aster-humanoid 從機構需求開始，重建 ASTER、核對實際輸出與限制，整理到下一步可驗證的狀態。"

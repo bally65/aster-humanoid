@@ -1,0 +1,24 @@
+{
+  "case": "toe10",
+  "variant": "R2, design allowances, no explicit H01 or load",
+  "completed": true,
+  "max_abs_toe_deg_left_right": [
+    9.363064932195368,
+    9.453537617941357
+  ],
+  "local": {
+    "max_root_position_mm": 6.59025494215588,
+    "foot_excursion_mm": 22.87470054626465,
+    "saturated": 0,
+    "rpm_max": 56.908100536807545,
+    "error_deg": 1.2926957963034822
+  },
+  "archived_cuda": {
+    "max_root_position_mm": 6.593249506154292,
+    "foot_excursion_mm": 22.874805450439453,
+    "saturated": 0,
+    "rpm_max": 56.89490593047085,
+    "error_deg": 1.2926936618693665
+  },
+  "exit_reason": ""
+}

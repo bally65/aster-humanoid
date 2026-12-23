@@ -1,0 +1,16 @@
+# Generated files are distributed separately from the sources.
+build/
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.cache/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.log
+node_modules/
+.code-review-graph/
+.venv-*/

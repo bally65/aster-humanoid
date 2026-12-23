@@ -1,0 +1,71 @@
+{
+  "fastener_axis_offset_max_mm": 2.4065627313907896e-06,
+  "external_receivers": [],
+  "unverified_thread_limits": [
+    "H05_M3x12_1",
+    "H05_M3x12_2",
+    "H05_M3x12_3",
+    "H05_M3x12_4",
+    "H06_M3x10_1",
+    "H06_M3x10_2",
+    "H06_M3x10_3",
+    "H06_M3x10_4"
+  ],
+  "smallest_bend_radius_over_nominal_diameter": [
+    [
+      "LG_HRLN",
+      1.4641603773584904
+    ],
+    [
+      "X_LG_HRLN",
+      1.4641603773584904
+    ],
+    [
+      "WXW_M2P",
+      1.4708161904761905
+    ],
+    [
+      "R_WXW_M2P",
+      1.4708161904761905
+    ],
+    [
+      "LG_KMLP",
+      1.5279938775510202
+    ],
+    [
+      "X_LG_KMLP",
+      1.5279938775510202
+    ]
+  ],
+  "model": "full",
+  "counts": [
+    1466,
+    641,
+    102
+  ],
+  "checked_brep": true,
+  "reference_comparison": true,
+  "sha256": "a42ef18d204e38bb5ff89fb9b0768a9476719741d1820bcde2ca13bd79b81747",
+  "bounds_mm": [
+    [
+      -232.10000000000002,
+      -157.0,
+      -3.881716456926252e-13
+    ],
+    [
+      232.1,
+      103.1930360494988,
+      1700.0000001
+    ]
+  ],
+  "reference_maximum": {
+    "bounds_mm": 9.999999406318238e-08,
+    "center_mm": 0.0017338867567842427,
+    "volume_mm3": 0.2478392155317124
+  },
+  "worst_id": {
+    "center_mm": "H01_Cranium",
+    "volume_mm3": "H01_Cranium",
+    "bounds_mm": "K4T"
+  }
+}

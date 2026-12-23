@@ -1,0 +1,24 @@
+{
+  "case": "flat",
+  "variant": "R2, design allowances, no explicit H01 or load",
+  "completed": true,
+  "max_abs_toe_deg_left_right": [
+    1.2884139080241188,
+    1.2786160016597357
+  ],
+  "local": {
+    "max_root_position_mm": 2.55277892448012,
+    "foot_excursion_mm": 0.7763122320175171,
+    "saturated": 0,
+    "rpm_max": 50.36422640054845,
+    "error_deg": 1.2884139080241188
+  },
+  "archived_cuda": {
+    "max_root_position_mm": 2.552673307616513,
+    "foot_excursion_mm": 0.7766255736351013,
+    "saturated": 0,
+    "rpm_max": 50.35516857843098,
+    "error_deg": 1.2883707924549832
+  },
+  "exit_reason": ""
+}
